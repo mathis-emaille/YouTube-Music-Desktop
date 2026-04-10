@@ -6,3 +6,10 @@ dist/
 dist/*
 node_modules/
 node_modules/*
+target/
+src-tauri/gen/
+
+*.iss
+*.spec
+target/
+src-tauri/gen/

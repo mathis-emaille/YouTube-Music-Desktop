@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Clear Music",
+  "version": "3.0.0",
+  "identifier": "com.matema.clearmusic",
+  "build": {
+    "devUrl": "https://music.youtube.com",
+    "frontendDist": "https://music.youtube.com"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Clear Music",
+        "url": "https://music.youtube.com",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "maximized": false,
+        "dragDropEnabled": false,
+        "backgroundColor": "#090909"
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": false,
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      }
+    }
+  }
+}
