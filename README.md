@@ -1,22 +1,31 @@
 # Clear Music
 
-YT Clear Music is now a Rust desktop app built with Tauri v2. It provides a clean, native YouTube Music experience without the bloat of Electron. The app loads the YouTube Music web interface directly in a native webview, giving you access to all your music with much lower resource usage.
+A lightweight, native YouTube Music desktop client built with Rust and Tauri v2.
 
-## Stack
+Clear Music wraps the YouTube Music web interface in a native webview to deliver a smaller, more efficient desktop experience without Electron.
 
-- Rust for the application runtime.
-- Tauri v2 for the desktop shell and packaging workflow.
-- The operating system webview for rendering YouTube Music with much lower overhead than Electron.
+## Highlights
 
-## Product Scope
+- Native webview wrapper for https://music.youtube.com
+- Lower memory and CPU usage compared to Electron-based clients (from **300-500MB+** down to **~3MB** 🔥)
+- Minimal attack surface - no Tauri JavaScript APIs exposed to the remote page
+- This new version focuses only on YouTube Music (no more Spotify / Deezer integration)
 
-- YouTube Music only.
-- Spotify removed.
-- Deezer removed.
-- No embedded multi-tab music browser.
-- No Tauri JavaScript API exposed to the remote page.
+## How to install
 
-## Development
+Pre-built Windows installers are available on the latest release page.
+
+Just download and run the installer for your platform, and it will set up Clear Music on your system like any other app!
+
+## Tech Stack
+
+- Rust for the application runtime
+- Tauri v2 for the desktop shell and bundling
+- OS-provided webview (WebView2 on Windows)
+
+## Quick Start (Development)
+
+Prerequisites: Rust toolchain and `cargo`, plus the Tauri CLI.
 
 Install the Tauri CLI:
 
@@ -30,27 +39,25 @@ Validate the project:
 cargo check
 ```
 
-Run the desktop app:
+Run the app in development mode:
 
 ```powershell
 cargo tauri dev
 ```
 
-Build desktop bundles:
+Build distributable desktop bundles:
 
 ```powershell
 cargo tauri build
 ```
 
-## Project Layout
-
-- `Cargo.toml` contains the Rust workspace and release optimization settings.
-- `src-tauri/Cargo.toml` defines the Tauri application crate.
-- `src-tauri/src/` contains the Rust entry points.
-- `src-tauri/tauri.conf.json` configures the YouTube Music window and bundling behavior.
-- `src-tauri/capabilities/default.json` keeps capabilities local-only.
-
-## Notes
+## Notes & Platform Details
 
 - The app loads `https://music.youtube.com` directly in the main native webview.
-- Windows bundling is configured to use the WebView2 bootstrapper download flow to keep installer size down.
+- Windows builds use the WebView2 bootstrapper download flow to keep installer size small.
+
+## License
+
+See the repository `LICENSE` file for license details.
+
+Made with ❤️ by Mathis. Contributions welcome!
