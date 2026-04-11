@@ -1,49 +1,63 @@
-# Music Browser - V2.1
+# Clear Music
 
-Welcome to Clear Music Browser, your personalized music streaming experience!
+A lightweight, native YouTube Music desktop client built with Rust and Tauri v2.
 
-## Features
+Clear Music wraps the YouTube Music web interface in a native webview to deliver a smaller, more efficient desktop experience without Electron.
 
-- Listen to YouTube Music, Deezer, and Spotify simultaneously on your desktop.
-- Customize your music sources with a simple settings interface.
+## Highlights
 
-## Installation
+- Native webview wrapper for https://music.youtube.com
+- Lower memory and CPU usage compared to Electron-based clients (from **300-500MB+** down to **~3MB** 🔥)
+- Minimal attack surface - no Tauri JavaScript APIs exposed to the remote page
+- This new version focuses only on YouTube Music (no more Spotify / Deezer integration)
 
-1. **Download**
-   - Get the setup file from the [latest release](https://github.com/matlyce/Music-Browser/releases).
-   
-2. **Install**
-   - Run the downloaded setup file and follow the installation instructions.
-   
-   ![Installation Image](https://github.com/matlyce/Music-Browser/blob/main/assets/installer_asset.png?raw=true)
+## How to install
 
-3. **Enjoy!**
-   - Launch Music Browser and start enjoying your favorite tunes!
-   
-   ![Application Image](https://github.com/matlyce/Music-Browser/blob/main/assets/app_asset.png?raw=true)
+Pre-built Windows installers are available on the latest release page.
 
-## Usage
+Just download and run the installer for your platform, and it will set up Clear Music on your system like any other app!
 
-1. **Navigation**
-   - Use the navigation bar at the top to switch between YouTube Music, Deezer, and Spotify.
-   
-2. **Customization**
-   - Click on the settings icon to customize your music sources. Enable or disable services based on your preferences.
-   
-3. **Play Simultaneously**
-   - Stream music from multiple services concurrently, enhancing your listening experience.
+## Tech Stack
 
----
+- Rust for the application runtime
+- Tauri v2 for the desktop shell and bundling
+- OS-provided webview (WebView2 on Windows)
 
-### Notes:
-- Ensure you have a stable internet connection for uninterrupted streaming.
-- Feedback and contributions are welcome. Feel free to [contribute](https://github.com/matlyce/Music-Browser) to the project!
+## Quick Start (Development)
 
-<br>
-<h3>Social</h3>
-<p>
- <a href="https://github.com/matlyce" target="_blank"><img alt="Github" src="https://img.shields.io/badge/GitHub-%2312100E.svg?&style=for-the-badge&logo=Github&logoColor=white" /></a> <a href="https://www.linkedin.com/in/mathis-emaille" target="_blank"><img alt="LinkedIn" src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-</p>
+Prerequisites: Rust toolchain and `cargo`, plus the Tauri CLI.
 
+Install the Tauri CLI:
 
-Made with ❤️ by Matlyce
+```powershell
+cargo install tauri-cli --version 2.10.1
+```
+
+Validate the project:
+
+```powershell
+cargo check
+```
+
+Run the app in development mode:
+
+```powershell
+cargo tauri dev
+```
+
+Build distributable desktop bundles:
+
+```powershell
+cargo tauri build
+```
+
+## Notes & Platform Details
+
+- The app loads `https://music.youtube.com` directly in the main native webview.
+- Windows builds use the WebView2 bootstrapper download flow to keep installer size small.
+
+## License
+
+See the repository `LICENSE` file for license details.
+
+Made with ❤️ by Mathis. Contributions welcome!
