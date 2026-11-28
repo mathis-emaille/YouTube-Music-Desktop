@@ -12,6 +12,12 @@
   };
   const reply = (type, data) => invoke("player_state", { state: Object.assign({ _t: type }, data) });
 
+  // ---------------------------------------------------------------- i18n
+  // ui/i18n.js is concatenated before this script, so window.I18N exists.
+  const I18N = window.I18N;
+  let lang = I18N ? I18N.resolve(navigator.language) : "en";
+  const t = (k, v) => (I18N ? I18N.t(lang, k, v) : k);
+
   // ---------------------------------------------------------------- icons
   const SVG_NS = "http://www.w3.org/2000/svg";
   const ICONS = {
@@ -100,19 +106,29 @@
     });
     return b;
   };
-  const pipBtn = mkBtn("cm-pip", "pip", "Mini lecteur (Ctrl+Alt+P)", () => invoke("pip_toggle"));
+  const pipBtn = mkBtn("cm-pip", "pip", t("y.pipTip"), () => invoke("pip_toggle"));
   const sep = document.createElement("div");
   sep.className = "cm-sep";
-  const maxBtn = mkBtn("cm-max", "max", "Agrandir", () => invoke("win_toggle_maximize"));
-  const gearBtn = mkBtn("cm-gear", "gear", "Paramètres (Ctrl+,)", () => openSettings());
+  const maxBtn = mkBtn("cm-max", "max", t("y.maximize"), () => invoke("win_toggle_maximize"));
+  const gearBtn = mkBtn("cm-gear", "gear", t("y.settingsTip"), () => openSettings());
   caption.append(
     gearBtn,
     pipBtn,
     sep,
-    mkBtn("cm-min", "min", "Réduire", () => invoke("win_minimize")),
+    mkBtn("cm-min", "min", t("y.minimize"), () => invoke("win_minimize")),
     maxBtn,
-    mkBtn("cm-close", "close", "Fermer", () => invoke("win_close"))
+    mkBtn("cm-close", "close", t("y.close"), () => invoke("win_close"))
   );
+  let isMaximized = false;
+  const applyCaptionTitles = () => {
+    pipBtn.title = t("y.pipTip");
+    gearBtn.title = t("y.settingsTip");
+    maxBtn.title = isMaximized ? t("y.restore") : t("y.maximize");
+    const min = caption.querySelector(".cm-min");
+    if (min) min.title = t("y.minimize");
+    const close = caption.querySelector(".cm-close");
+    if (close) close.title = t("y.close");
+  };
   const dragFallback = document.createElement("div");
   dragFallback.id = "cm-drag-fallback";
 
@@ -293,7 +309,7 @@
     });
 
   const readPlaylists = () => {
-    const out = [{ id: "LM", title: "Titres « J'aime »", liked: true }];
+    const out = [{ id: "LM", title: t("y.likedSongs"), liked: true }];
     const seen = new Set(["LM"]);
     for (const { el, data, browseId } of guideEntries()) {
       if (!browseId || !browseId.startsWith("VL")) continue;
@@ -373,10 +389,11 @@
     for (const d of $$("tp-yt-iron-dropdown")) if (d.close && d.opened) d.close();
   };
   const MENU_PATTERNS = {
-    playNext: /^(lire ensuite|play next)/i,
-    addQueue: /(ajouter à la file|add to queue)/i,
-    remove: /(retirer de la file|supprimer de la file|remove from queue)/i,
-    radio: /(radio)/i,
+    // These match YouTube Music's own menu labels (they follow the Google account language).
+    playNext: /^(lire ensuite|play next|reproducir a continuaci[oó]n|als n[aä]chstes (wiedergeben|abspielen)|(tocar|reproduzir) (a seguir|em seguida|depois)|接下来播放|下一首播放)/i,
+    addQueue: /(ajouter à la file|add to queue|a[ñn]adir a la (cola|fila)|agregar a la (cola|fila)|zur warteschlange hinzuf[uü]gen|in die warteschlange|adicionar à fila|添加到队列|加入队列)/i,
+    remove: /(retirer de la file|supprimer de la file|remove from queue|quitar de la (cola|fila)|eliminar de la (cola|fila)|aus (der )?warteschlange entfernen|remover da fila|从队列中(移除|删除))/i,
+    radio: /(radio|rádio|电台)/i,
   };
   // Opens the "⋮" menu of `root` and clicks the entry matching `pattern`.
   const menuAction = async (root, pattern) => {
@@ -434,7 +451,7 @@
     query = String(query || "").trim();
     if (!query) return;
     const input = $("ytmusic-search-box input#input, ytmusic-search-box input");
-    if (!input) return reply("search", { query, error: "Recherche indisponible" });
+    if (!input) return reply("search", { query, error: t("y.searchUnavailable") });
     input.focus();
     input.value = query;
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -444,7 +461,7 @@
       6000
     );
     input.blur();
-    if (!ok) return reply("search", { query, error: "La recherche n'a pas abouti" });
+    if (!ok) return reply("search", { query, error: t("y.searchFailed") });
     await waitFor(() => {
       const page = $("ytmusic-search-page");
       return page && $("ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer, ytmusic-card-shelf-renderer", page);
@@ -458,11 +475,11 @@
       const title = text($(".title", top));
       if (title) {
         searchRefs.push(top);
-        results.push({ i: searchRefs.length - 1, title, subtitle: text($(".subtitle", top)), thumb: bestThumb($("img", top)), section: "Meilleur résultat", top: true });
+        results.push({ i: searchRefs.length - 1, title, subtitle: text($(".subtitle", top)), thumb: bestThumb($("img", top)), section: t("y.topResult"), top: true });
       }
     }
     for (const shelf of $$("ytmusic-shelf-renderer", page)) {
-      const section = text($("h2 .title, h2, .title", shelf)).replace(/\s*Tout afficher.*$|\s*Show all.*$/i, "");
+      const section = text($("h2 .title, h2, .title", shelf)).replace(/\s*(Tout afficher|Show all|Mostrar todo|Ver todo|Alle anzeigen|Mostrar tudo|Ver tudo|全部显示|显示全部|查看全部).*$/i, "");
       for (const item of $$("ytmusic-responsive-list-item-renderer", shelf)) {
         const title = text($(".title-column .title, .title", item));
         if (!title) continue;
@@ -488,7 +505,7 @@
     );
     if (!header) return false;
     await sleep(400);
-    return clickIn(header, "ytmusic-play-button-renderer", "#play-button button", "button[aria-label*='Play' i]", "button[aria-label*='Lire' i]");
+    return clickIn(header, "ytmusic-play-button-renderer", "#play-button button", "button[aria-label*='Play' i]", "button[aria-label*='Lire' i]", "button[aria-label*='Reproducir' i]", "button[aria-label*='Wiedergeben' i]", "button[aria-label*='Abspielen' i]", "button[aria-label*='Tocar' i]", "button[aria-label*='播放' i]");
   };
 
   // ---------------------------------------------------------------- home
@@ -507,7 +524,7 @@
     );
   const loadHome = async (opts) => {
     opts = opts || {};
-    if (!(await goHome())) return reply("home", { error: "Accueil indisponible" });
+    if (!(await goHome())) return reply("home", { error: t("y.homeUnavailable") });
     if (typeof opts.chip === "number") {
       const c = $$("ytmusic-browse-response ytmusic-chip-cloud-chip-renderer")[opts.chip];
       if (c) {
@@ -601,7 +618,7 @@
       const header = await waitFor(() => $("ytmusic-responsive-header-renderer, ytmusic-detail-header-renderer"));
       await sleep(400);
       const btn = header && $$("button", header).find((b) =>
-        /shuffle|aléatoire/i.test(b.getAttribute("aria-label") || b.textContent || "")
+        /shuffle|aléatoire|aleatori|zufall|随机/i.test(b.getAttribute("aria-label") || b.textContent || "")
       );
       if (btn) return btn.click();
     }
@@ -706,10 +723,10 @@
       case "refAddQueue": {
         const el = refOf(arg);
         const next = cmd === "refPlayNext";
-        if (!el) reply("toast", { text: "Élément introuvable, actualisez" });
+        if (!el) reply("toast", { text: t("y.itemGone") });
         else
           menuAction(el, next ? MENU_PATTERNS.playNext : MENU_PATTERNS.addQueue).then((ok) =>
-            reply("toast", { text: ok ? (next ? "Sera lu ensuite" : "Ajouté à la file d'attente") : "Action indisponible" })
+            reply("toast", { text: ok ? (next ? t("c.willPlayNext") : t("c.addedQueue")) : t("y.actionUnavailable") })
           );
         break;
       }
@@ -767,6 +784,11 @@
     #cm-settings .cms-seg button { padding: 6px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.65); }
     #cm-settings .cms-seg button:hover { color: #fff; }
     #cm-settings .cms-seg button.on { background: #f1f1f1; color: #111; }
+    #cm-settings .cms-select { flex: none; min-width: 200px; height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07); color: #f1f1f1; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; outline: none; }
+    #cm-settings .cms-select:hover { background: rgba(255,255,255,.1); }
+    #cm-settings .cms-select:focus-visible { border-color: rgba(255,255,255,.4); }
+    #cm-settings .cms-select option { background: #1c1c20; color: #f1f1f1; }
     #cm-settings .cms-btn { padding: 8px 14px; border-radius: 18px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.1); flex: none; white-space: nowrap; }
     #cm-settings .cms-btn:hover { background: rgba(255,255,255,.18); }
     #cm-settings .cms-btn.danger { color: #ff6b63; }
@@ -821,12 +843,12 @@
   let settingsSnap = null;
   let settingsSection = "general";
   const SECTIONS = [
-    ["general", "Général", "system"],
-    ["pip", "Mini lecteur", "pip"],
-    ["display", "Affichage", "display"],
-    ["keys", "Raccourcis", "keyboard"],
-    ["advanced", "Avancé", "tools"],
-    ["about", "À propos", "info"],
+    ["general", "y.secGeneral", "system"],
+    ["pip", "c.miniPlayer", "pip"],
+    ["display", "y.secDisplay", "display"],
+    ["keys", "y.secKeys", "keyboard"],
+    ["advanced", "y.secAdvanced", "tools"],
+    ["about", "y.secAbout", "info"],
   ];
 
   const setSetting = async (patch) => {
@@ -853,6 +875,17 @@
       el("div", { class: "cms-txt" }, el("div", { class: "cms-t" }, title), el("div", { class: "cms-d" }, desc)),
       el("div", { class: "cms-ico" }, ico("ext")));
 
+  const langRow = () => {
+    const cur = (settingsSnap.settings && settingsSnap.settings.language) || "auto";
+    const detected = I18N ? I18N.NAMES[I18N.resolve(settingsSnap.detectedLang || settingsSnap.lang || navigator.language)] : "";
+    const opts = [["auto", t("c.auto", { name: detected })]].concat(I18N ? I18N.LANGS.map((c) => [c, I18N.NAMES[c]]) : []);
+    const sel = el("select", { class: "cms-select", "aria-label": t("c.language"), onchange: (e) => setSetting({ language: e.target.value }) },
+      opts.map(([v, label]) => el("option", { value: v, selected: v === cur }, label)));
+    return el("div", { class: "cms-row" },
+      el("div", { class: "cms-txt" }, el("div", { class: "cms-t" }, t("c.language")), el("div", { class: "cms-d" }, t("c.languageDesc"))),
+      sel);
+  };
+
   // ---------------------------------------------------------------- updates
   let upd = { state: "idle", info: null, pct: 0, error: "" };
   const checkUpdate = async () => {
@@ -860,25 +893,25 @@
     try {
       const info = await invoke("check_update");
       upd = { state: info && info.available ? "available" : "uptodate", info, pct: 0, error: "" };
-    } catch (e) { upd = { state: "error", info: null, pct: 0, error: String(e || "Erreur") }; }
+    } catch (e) { upd = { state: "error", info: null, pct: 0, error: String(e || t("y.error")) }; }
     renderSettings(); renderUpdateBanner();
   };
   const installUpdate = async () => {
     upd.state = "installing"; upd.pct = 0; renderSettings(); renderUpdateBanner();
     try { await invoke("install_update"); }
-    catch (e) { upd.state = "error"; upd.error = String(e || "Erreur"); renderSettings(); renderUpdateBanner(); }
+    catch (e) { upd.state = "error"; upd.error = String(e || t("y.error")); renderSettings(); renderUpdateBanner(); }
   };
   const updateRow = () => {
     const txt = {
-      idle: "Vérifie s'il existe une nouvelle version sur GitHub.",
-      checking: "Recherche en cours…",
-      uptodate: "Vous avez la dernière version.",
-      available: upd.info ? `Version ${upd.info.version} disponible.` : "",
-      installing: `Téléchargement… ${upd.pct}%. L'application redémarrera automatiquement.`,
-      error: "Échec : " + upd.error,
+      idle: t("y.uIdle"),
+      checking: t("y.uChecking"),
+      uptodate: t("y.uUpToDate"),
+      available: upd.info ? t("y.uAvailable", { v: upd.info.version }) : "",
+      installing: t("y.uInstalling", { pct: upd.pct }),
+      error: t("y.uFailed", { e: upd.error }),
     }[upd.state];
-    if (upd.state === "available") return actionRow("Mise à jour disponible", txt, "Installer et redémarrer", installUpdate, "primary");
-    return actionRow("Rechercher des mises à jour", txt, upd.state === "checking" || upd.state === "installing" ? "…" : "Rechercher", () => upd.state !== "checking" && upd.state !== "installing" && checkUpdate());
+    if (upd.state === "available") return actionRow(t("y.uAvailTitle"), txt, t("y.uInstall"), installUpdate, "primary");
+    return actionRow(t("y.uCheck"), txt, upd.state === "checking" || upd.state === "installing" ? "…" : t("y.uCheckBtn"), () => upd.state !== "checking" && upd.state !== "installing" && checkUpdate());
   };
   let bannerEl = null;
   function renderUpdateBanner() {
@@ -892,10 +925,10 @@
     const v = upd.info ? upd.info.version : "";
     bannerEl.replaceChildren(
       el("div", { class: "cmu-logo" }, ico("ytm")),
-      el("div", { class: "cmu-txt" }, el("b", {}, upd.state === "installing" ? `Installation de la ${v}… ${upd.pct}%` : `Nouvelle version ${v} disponible`),
-        el("span", {}, upd.state === "installing" ? "L'application va redémarrer." : "Installez-la maintenant, cela prend quelques secondes.")),
-      upd.state === "installing" ? null : el("button", { class: "cmu-go", onclick: installUpdate }, "Mettre à jour"),
-      upd.state === "installing" ? null : el("button", { class: "cmu-x", title: "Plus tard", onclick: () => { bannerEl.remove(); bannerEl = null; } }, ico("close")));
+      el("div", { class: "cmu-txt" }, el("b", {}, upd.state === "installing" ? t("y.bInstalling", { v, pct: upd.pct }) : t("y.bNew", { v })),
+        el("span", {}, upd.state === "installing" ? t("y.bRestart") : t("y.bInstallNow"))),
+      upd.state === "installing" ? null : el("button", { class: "cmu-go", onclick: installUpdate }, t("y.bUpdate")),
+      upd.state === "installing" ? null : el("button", { class: "cmu-x", title: t("y.bLater"), onclick: () => { bannerEl.remove(); bannerEl = null; } }, ico("close")));
   }
 
   const webviewVersion = () => {
@@ -909,74 +942,75 @@
     switch (settingsSection) {
       case "general":
         return [
-          group("Démarrage",
-            toggleRow("Lancer au démarrage de Windows", "YouTube Music s'ouvre automatiquement à l'ouverture de session.", "autostart"),
-            toggleRow("Démarrer en arrière-plan", "Au démarrage automatique, rester dans la zone de notification sans ouvrir de fenêtre.", "startMinimized", { disabled: !settingsSnap.autostart })),
-          group("Fermeture",
-            toggleRow("Fermer dans la zone de notification", "Le bouton fermer masque la fenêtre et la musique continue. Quittez depuis l'icône de la barre des tâches.", "closeToTray")),
+          group(t("c.language"), langRow()),
+          group(t("y.startup"),
+            toggleRow(t("y.autostart"), t("y.autostartDesc"), "autostart"),
+            toggleRow(t("y.startMin"), t("y.startMinDesc"), "startMinimized", { disabled: !settingsSnap.autostart })),
+          group(t("y.closing"),
+            toggleRow(t("y.closeTray"), t("y.closeTrayDesc"), "closeToTray")),
         ];
       case "pip":
         return [
-          group("Comportement",
-            toggleRow("Réduire en mini lecteur", "Réduire la fenêtre ouvre automatiquement le mini lecteur.", "minimizeToPip"),
-            toggleRow("Masquer la fenêtre principale", "Pendant que le mini lecteur est ouvert, la grande fenêtre est masquée.", "hideMainInPip")),
-          group("Mini lecteur",
-            actionRow("Ouvrir le mini lecteur", "Aussi disponible avec Ctrl+Alt+P ou le bouton de la barre de titre.", "Ouvrir", () => { closeSettings(); invoke("pip_toggle"); }, "primary")),
-          el("div", { class: "cms-foot" }, "Épinglage, minuterie, vitesse et apparence se règlent dans l'onglet Réglages du mini lecteur."),
+          group(t("y.behavior"),
+            toggleRow(t("c.minToPip"), t("y.minToPipDesc"), "minimizeToPip"),
+            toggleRow(t("y.hideMain"), t("y.hideMainDesc"), "hideMainInPip")),
+          group(t("c.miniPlayer"),
+            actionRow(t("y.openPip"), t("y.openPipDesc"), t("c.open"), () => { closeSettings(); invoke("pip_toggle"); }, "primary")),
+          el("div", { class: "cms-foot" }, t("y.pipFoot")),
         ];
       case "display": {
         const zooms = [0.8, 0.9, 1, 1.1, 1.25, 1.5];
         return [
-          group("Interface",
+          group(t("y.interface"),
             el("div", { class: "cms-row" },
-              el("div", { class: "cms-txt" }, el("div", { class: "cms-t" }, "Zoom"), el("div", { class: "cms-d" }, "Taille du texte et des éléments de YouTube Music.")),
+              el("div", { class: "cms-txt" }, el("div", { class: "cms-t" }, t("y.zoom")), el("div", { class: "cms-d" }, t("y.zoomDesc"))),
               el("div", { class: "cms-seg" }, zooms.map((z) => el("button", { class: Math.abs(st.zoom - z) < 0.01 ? "on" : "", onclick: () => setSetting({ zoom: z }) }, Math.round(z * 100) + "%"))))),
         ];
       }
       case "keys": {
         const keys = [
-          ["Mini lecteur", ["Ctrl", "Alt", "P"]],
-          ["Paramètres", ["Ctrl", ","]],
-          ["Fermer cette fenêtre", ["Échap"]],
-          ["Lecture / pause (YouTube Music)", ["Espace"]],
-          ["Rechercher", ["/"]],
-          ["Touches multimédia du clavier", ["⏯", "⏭", "⏮"]],
+          [t("c.miniPlayer"), ["Ctrl", "Alt", "P"]],
+          [t("c.settings"), ["Ctrl", ","]],
+          [t("y.kCloseWin"), [t("c.esc")]],
+          [t("y.kPlayPause"), [t("c.space")]],
+          [t("y.kSearch"), ["/"]],
+          [t("y.kMedia"), ["⏯", "⏭", "⏮"]],
         ];
-        return [group("Application",
+        return [group(t("c.application"),
           el("div", { class: "cms-keys" }, keys.flatMap(([d, k]) => [el("div", {}, d), el("div", {}, ...k.map((x) => el("kbd", {}, x)))])))];
       }
       case "advanced":
         return [
-          group("Page",
-            actionRow("Recharger YouTube Music", "Utile si la page ne répond plus.", "Recharger", () => { closeSettings(); invoke("reload_main"); }),
-            actionRow("Dossier de configuration", about.configDir || "", "Ouvrir", () => invoke("open_config_dir"))),
-          group("Données",
-            actionRow("Réinitialiser les données", "Efface le cache et les cookies : vous serez déconnecté de YouTube Music.", "Réinitialiser", () => {
-              if (confirm("Effacer toutes les données de navigation et se déconnecter de YouTube Music ?")) { closeSettings(); invoke("clear_data"); }
+          group(t("y.page"),
+            actionRow(t("y.reload"), t("y.reloadDesc"), t("y.reloadBtn"), () => { closeSettings(); invoke("reload_main"); }),
+            actionRow(t("y.configDir"), about.configDir || "", t("c.open"), () => invoke("open_config_dir"))),
+          group(t("y.data"),
+            actionRow(t("y.reset"), t("y.resetDesc"), t("y.resetBtn"), () => {
+              if (confirm(t("y.resetConfirm"))) { closeSettings(); invoke("clear_data"); }
             }, "danger")),
-          group("Application",
-            actionRow("Quitter YouTube Music", "Ferme complètement l'application, même en mode zone de notification.", "Quitter", () => invoke("app_quit"), "danger")),
+          group(t("c.application"),
+            actionRow(t("y.quit"), t("y.quitDesc"), t("y.quitBtn"), () => invoke("app_quit"), "danger")),
         ];
       case "about":
         return [
           el("div", { class: "cms-hero" },
             el("div", { class: "cms-logo" }, ico("ytm")),
             el("div", {}, el("h3", {}, about.name || "YouTube Music"),
-              el("p", {}, "Application YouTube Music légère et native pour Windows, construit avec Rust et Tauri. Mini lecteur, zone de notification et aucune surcouche Electron."))),
-          group("Versions",
+              el("p", {}, t("y.aboutDesc")))),
+          group(t("y.versions"),
             el("div", { class: "cms-kv" },
-              el("div", { class: "k" }, "Application"), el("div", { class: "v" }, about.version || "—"),
+              el("div", { class: "k" }, t("c.application")), el("div", { class: "v" }, about.version || "—"),
               el("div", { class: "k" }, "Tauri"), el("div", { class: "v" }, about.tauri || "—"),
               el("div", { class: "k" }, "WebView2"), el("div", { class: "v" }, webviewVersion()),
-              el("div", { class: "k" }, "Plateforme"), el("div", { class: "v" }, navigator.platform || "—"))),
-          group("Mises à jour",
-            toggleRow("Mises à jour automatiques", "Vérifier au démarrage puis toutes les 6 heures, et proposer l'installation.", "autoUpdate"),
+              el("div", { class: "k" }, t("y.platform")), el("div", { class: "v" }, navigator.platform || "—"))),
+          group(t("y.updates"),
+            toggleRow(t("y.autoUpdate"), t("y.autoUpdateDesc"), "autoUpdate"),
             updateRow()),
-          group("Liens",
-            linkRow("Code source", "Le projet sur GitHub", about.repo || "https://github.com"),
-            linkRow("Signaler un problème", "Ouvrir une issue sur GitHub", (about.repo || "https://github.com") + "/issues"),
-            linkRow("YouTube Music", "Ouvrir dans le navigateur", "https://music.youtube.com")),
-          el("div", { class: "cms-foot" }, "Fait avec ❤️ par Mathis · YouTube Music est une marque de Google LLC."),
+          group(t("y.links"),
+            linkRow(t("y.source"), t("y.sourceDesc"), about.repo || "https://github.com"),
+            linkRow(t("y.issue"), t("y.issueDesc"), (about.repo || "https://github.com") + "/issues"),
+            linkRow("YouTube Music", t("y.openBrowser"), "https://music.youtube.com")),
+          el("div", { class: "cms-foot" }, t("y.foot")),
         ];
     }
     return [];
@@ -987,7 +1021,11 @@
     const body = settingsRoot.querySelector(".cms-body");
     const keep = body.scrollTop;
     for (const b of settingsRoot.querySelectorAll(".cms-nav")) b.classList.toggle("on", b.dataset.id === settingsSection);
-    settingsRoot.querySelector(".cms-head h2").textContent = SECTIONS.find((x) => x[0] === settingsSection)[1];
+    settingsRoot.querySelector(".cms-head h2").textContent = t(SECTIONS.find((x) => x[0] === settingsSection)[1]);
+    for (const b of settingsRoot.querySelectorAll(".cms-nav")) b.lastChild.textContent = t(SECTIONS.find((x) => x[0] === b.dataset.id)[1]);
+    settingsRoot.querySelector(".cms-dialog").setAttribute("aria-label", t("c.settings"));
+    settingsRoot.querySelector(".cms-brand span").textContent = t("c.settings");
+    settingsRoot.querySelector(".cms-x").title = t("y.closeEsc");
     body.replaceChildren(...sectionBody());
     body.scrollTop = keep;
   }
@@ -995,12 +1033,12 @@
   function buildSettings() {
     if (!settingsStyle.isConnected) (document.head || document.documentElement).appendChild(settingsStyle);
     settingsRoot = el("div", { id: "cm-settings", onmousedown: (e) => { if (e.target === settingsRoot) closeSettings(); } },
-      el("div", { class: "cms-dialog", role: "dialog", "aria-label": "Paramètres" },
+      el("div", { class: "cms-dialog", role: "dialog", "aria-label": t("c.settings") },
         el("nav", { class: "cms-side" },
-          el("div", { class: "cms-brand" }, el("div", { class: "cms-logo" }, ico("ytm")), el("div", {}, el("b", {}, "YouTube Music"), el("span", {}, "Paramètres"))),
-          SECTIONS.map(([id, label, ic]) => el("button", { class: "cms-nav", "data-id": id, onclick: () => { settingsSection = id; settingsRoot.querySelector(".cms-body").scrollTop = 0; renderSettings(); } }, ico(ic), el("span", {}, label)))),
+          el("div", { class: "cms-brand" }, el("div", { class: "cms-logo" }, ico("ytm")), el("div", {}, el("b", {}, "YouTube Music"), el("span", {}, t("c.settings")))),
+          SECTIONS.map(([id, label, ic]) => el("button", { class: "cms-nav", "data-id": id, onclick: () => { settingsSection = id; settingsRoot.querySelector(".cms-body").scrollTop = 0; renderSettings(); } }, ico(ic), el("span", {}, t(label))))),
         el("section", { class: "cms-main" },
-          el("div", { class: "cms-head" }, el("h2", {}, ""), el("button", { class: "cms-x", title: "Fermer (Échap)", onclick: () => closeSettings() }, ico("close"))),
+          el("div", { class: "cms-head" }, el("h2", {}, ""), el("button", { class: "cms-x", title: t("y.closeEsc"), onclick: () => closeSettings() }, ico("close"))),
           el("div", { class: "cms-body" }))));
     document.body.appendChild(settingsRoot);
   }
@@ -1010,6 +1048,7 @@
     if (!settingsRoot) buildSettings();
     if (section) settingsSection = section;
     settingsSnap = (await invoke("get_settings")) || settingsSnap || { settings: {}, about: {} };
+    applySnapLang(settingsSnap);
     renderSettings();
     requestAnimationFrame(() => settingsRoot.classList.add("open"));
     gearBtn.classList.add("cm-on");
@@ -1020,11 +1059,45 @@
     gearBtn.classList.remove("cm-on");
   }
 
+  // ---------------------------------------------------------------- language
+  // Effective language comes from the backend snapshot (snap.lang). We report the
+  // YouTube Music page language so "auto" can follow it.
+  function applySnapLang(snap) {
+    if (!snap || !snap.lang || !I18N) return;
+    const next = I18N.LANGS.includes(snap.lang) ? snap.lang : I18N.resolve(snap.lang);
+    if (next === lang) return;
+    lang = next;
+    applyCaptionTitles();
+    lastPlaylistsJson = "";
+    if (bannerEl) renderUpdateBanner();
+    if (settingsRoot && settingsRoot.classList.contains("open")) renderSettings();
+  }
+  const pageLang = () => {
+    let hl = "";
+    try { hl = (window.ytcfg && window.ytcfg.get && window.ytcfg.get("HL")) || ""; } catch (_) {}
+    return String(hl || document.documentElement.getAttribute("lang") || "").trim();
+  };
+  let reportedLang = "";
+  const detectLang = () => {
+    const code = pageLang();
+    if (!code || code === reportedLang) return;
+    reportedLang = code;
+    invoke("set_detected_lang", { lang: code });
+  };
+  setTimeout(detectLang, 1500);
+  setInterval(detectLang, 5000);
+  invoke("get_settings").then((snap) => {
+    if (!snap) return;
+    if (!settingsSnap) settingsSnap = snap;
+    applySnapLang(snap);
+  });
+
   window.__ytMusic = {
     exec,
     openSettings: () => openSettings(),
     onSettings(snap) {
       settingsSnap = snap;
+      applySnapLang(snap);
       if (settingsRoot && settingsRoot.classList.contains("open")) renderSettings();
     },
     setPip(open) {
@@ -1048,7 +1121,8 @@
       document.documentElement.classList.toggle("cm-maximized", !!max);
       const svg = maxBtn.firstChild;
       if (svg) svg.firstChild.setAttribute("d", max ? ICONS.restore : ICONS.max);
-      maxBtn.title = max ? "Restaurer" : "Agrandir";
+      isMaximized = !!max;
+      maxBtn.title = max ? t("y.restore") : t("y.maximize");
     },
   };
 })();

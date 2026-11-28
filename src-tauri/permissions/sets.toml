@@ -21,6 +21,7 @@ permissions = [
   "allow-reload-main",
   "allow-clear-data",
   "allow-app-quit",
+  "allow-set-detected-lang",
   "allow-check-update",
   "allow-install-update",
 ]

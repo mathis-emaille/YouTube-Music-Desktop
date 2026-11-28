@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>YouTube Music · Mini lecteur</title>
+<title>YouTube Music</title>
 <style>
   :root {
     --bg: #0e0e11;
@@ -188,6 +188,10 @@
   .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s var(--ease); }
   .switch.on { background: var(--accent); }
   .switch.on::after { transform: translateX(16px); }
+  .lang-sel { flex: none; max-width: 55%; height: 30px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--faint); background: rgba(255,255,255,.06);
+    color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; outline: none; cursor: pointer; }
+  .lang-sel:focus-visible { outline: 2px solid rgba(255,255,255,.5); }
+  .lang-sel option { background: #1c1c20; color: var(--fg); }
   /* now playing card */
   .np { display: flex; gap: 12px; align-items: center; padding: 12px; }
   .np .na { width: 52px; height: 52px; border-radius: 8px; background: var(--faint) center / cover; flex: none; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
@@ -364,33 +368,33 @@
   <div id="shade"></div>
 
   <div id="chrome">
-    <button class="btn" id="pin" title="Toujours au premier plan (T)"><svg viewBox="0 0 24 24"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg></button>
-    <button class="btn" id="home" title="Revenir à YouTube Music (Échap double)"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></button>
-    <button class="btn" id="close" title="Fermer le mini lecteur"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <button class="btn" id="pin"><svg viewBox="0 0 24 24"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg></button>
+    <button class="btn" id="home" data-i18n-title="p.backToApp"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></button>
+    <button class="btn" id="close" data-i18n-title="p.close"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
   </div>
 
   <main id="app">
-    <div id="art" title="Double-clic : revenir à l'application"></div>
+    <div id="art" data-i18n-title="p.artTip"></div>
     <div id="info">
       <div id="title"><span>—</span></div>
       <div id="artist"></div>
     </div>
     <div id="controls">
-      <button class="btn t3" id="dislike" title="Je n'aime pas"><svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg></button>
-      <button class="btn t2" id="shuffle" title="Aléatoire (S)"><svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button>
-      <button class="btn" id="prev" title="Précédent (Ctrl+←)"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-      <button class="btn" id="play" title="Lecture / Pause (Espace)"><svg viewBox="0 0 24 24"><path id="play-path" d="M8 5v14l11-7z"/></svg></button>
-      <button class="btn" id="next" title="Suivant (Ctrl+→)"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
-      <button class="btn t2" id="repeat" title="Répéter (R)"><svg viewBox="0 0 24 24"><path id="repeat-path" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
-      <button class="btn t1" id="like" title="J'aime (L)"><svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
+      <button class="btn t3" id="dislike" data-i18n-title="p.dislike"><svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg></button>
+      <button class="btn t2" id="shuffle" data-i18n-title="p.shuffleTip"><svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button>
+      <button class="btn" id="prev" data-i18n-title="p.prevTip"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button class="btn" id="play" data-i18n-title="p.playTip"><svg viewBox="0 0 24 24"><path id="play-path" d="M8 5v14l11-7z"/></svg></button>
+      <button class="btn" id="next" data-i18n-title="p.nextTip"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <button class="btn t2" id="repeat" data-i18n-title="p.repeatTip"><svg viewBox="0 0 24 24"><path id="repeat-path" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+      <button class="btn t1" id="like" data-i18n-title="p.likeTip"><svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
       <div class="spacer"></div>
       <div id="volume-wrap">
-        <button class="btn" id="mute" title="Muet (M)"><svg viewBox="0 0 24 24"><path id="vol-path" d=""/></svg></button>
-        <input type="range" id="volume" min="0" max="100" step="1" value="100" title="Volume (↑/↓, molette)" />
+        <button class="btn" id="mute" data-i18n-title="p.muteTip"><svg viewBox="0 0 24 24"><path id="vol-path" d=""/></svg></button>
+        <input type="range" id="volume" min="0" max="100" step="1" value="100" data-i18n-title="p.volumeTip" />
       </div>
-      <button class="btn nav2" id="go-home" title="Accueil (H)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
-      <button class="btn" id="more" title="File d'attente, playlists, recherche… (Q)"><svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18A3 3 0 0 0 16 14a3 3 0 1 0 3 3V8h3V6h-5z"/></svg></button>
-      <button class="btn nav2" id="go-settings" title="Réglages (clic droit)"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+      <button class="btn nav2" id="go-home" data-i18n-title="p.homeTip"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
+      <button class="btn" id="more" data-i18n-title="p.moreTip"><svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18A3 3 0 0 0 16 14a3 3 0 1 0 3 3V8h3V6h-5z"/></svg></button>
+      <button class="btn nav2" id="go-settings" data-i18n-title="p.settingsTip"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
     </div>
     <div id="progress">
       <span class="time" id="cur">0:00</span>
@@ -398,12 +402,12 @@
       <span class="time" id="dur">0:00</span>
       <div id="tip">0:00</div>
     </div>
-    <div id="empty"><div>Rien en lecture pour l'instant<br /><button id="empty-pl">Explorer l'accueil</button></div></div>
+    <div id="empty"><div><span data-i18n="p.empty"></span><br /><button id="empty-pl" data-i18n="p.emptyBtn"></button></div></div>
   </main>
 
   <section id="panel">
     <div id="panel-head">
-      <button class="btn" id="panel-close" title="Retour au lecteur (Échap)"><svg viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
+      <button class="btn" id="panel-close" data-i18n-title="p.panelClose"><svg viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
       <div id="tabs"></div>
     </div>
     <div id="mini-now">
@@ -418,11 +422,11 @@
     <div class="view" id="view-home"><div id="home-chips"></div><div class="scroller" id="home-list"></div></div>
     <div class="view" id="view-queue"><div class="scroller" id="queue-list"></div></div>
     <div class="view" id="view-playlists">
-      <input class="field" id="pl-filter" placeholder="Filtrer les playlists…" spellcheck="false" />
+      <input class="field" id="pl-filter" data-i18n-placeholder="p.plFilter" spellcheck="false" />
       <div class="scroller" id="pl-list"></div>
     </div>
     <div class="view" id="view-search">
-      <input class="field" id="search-input" placeholder="Rechercher un titre, un artiste, un album…" spellcheck="false" />
+      <input class="field" id="search-input" data-i18n-placeholder="p.searchPh" spellcheck="false" />
       <div class="scroller" id="search-list"></div>
     </div>
     <div class="view" id="view-lyrics"><div class="scroller"><div id="lyrics-body"></div><div id="lyrics-src"></div></div></div>
@@ -431,6 +435,7 @@
 
   <div id="toast"></div>
 
+<script src="i18n.js"></script>
 <script>
 (() => {
   // ================================================================ bridge
@@ -438,6 +443,18 @@
   const send = (cmd, arg) => invoke("player_command", { cmd, arg: arg === undefined ? null : arg });
   const $ = (id) => document.getElementById(id);
   const body = document.body;
+
+  // ================================================================ i18n
+  let lang = "en";
+  try { lang = I18N.resolve(navigator.language); } catch (_) {}
+  const t = (k, v) => I18N.t(lang, k, v);
+  const applyI18n = () => {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+    for (const el of document.querySelectorAll("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
+    for (const el of document.querySelectorAll("[data-i18n-placeholder]")) el.placeholder = t(el.dataset.i18nPlaceholder);
+    if (!state.title) document.title = t("p.docTitle");
+  };
 
   // ================================================================ settings (persisted)
   const DEFAULTS = { onTop: true, blur: true, seekStep: 10, marquee: true };
@@ -500,11 +517,11 @@
 
   let toastTimer;
   const toast = (msg) => {
-    const t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
   };
 
   // ================================================================ player state
@@ -524,7 +541,7 @@
       const span = $("title").firstElementChild;
       span.textContent = s.title || "—";
       $("title").title = s.title || "";
-      document.title = s.title ? `${s.title} — ${s.artist}` : "YouTube Music · Mini lecteur";
+      document.title = s.title ? `${s.title} — ${s.artist}` : t("p.docTitle");
       requestAnimationFrame(updateMarquee);
     }
     const sub = [s.artist, s.album].filter(Boolean).join(" · ");
@@ -547,7 +564,7 @@
     $("like").classList.toggle("on", !!s.liked);
     $("dislike").classList.toggle("on", !!s.disliked);
     $("repeat").classList.toggle("on", !!s.repeat && s.repeat !== "NONE");
-    $("repeat").title = { NONE: "Répéter : désactivé (R)", ALL: "Répéter : tout (R)", ONE: "Répéter : ce titre (R)" }[s.repeat] || "Répéter (R)";
+    $("repeat").title = t({ NONE: "p.repeatNone", ALL: "p.repeatAll", ONE: "p.repeatOne" }[s.repeat] || "p.repeatTip");
     $("repeat-path").setAttribute("d", s.repeat === "ONE" ? P.repeatOne : P.repeat);
 
     if (!seeking) {
@@ -564,7 +581,7 @@
     // Track change hooks
     if (s.videoId !== prevVideo) {
       lastVideo = s.videoId;
-      if (prevVideo && sleepMode === "track") { sleepMode = null; send("pause"); toast("Minuterie : lecture en pause"); updateSleepBadge(); }
+      if (prevVideo && sleepMode === "track") { sleepMode = null; send("pause"); toast(t("p.sleepDone")); updateSleepBadge(); }
       if (activeTab === "lyrics") requestLyrics();
       if (activeTab === "settings") renderSettings();
     }
@@ -602,7 +619,7 @@
   $("like").onclick = () => send("like");
   $("dislike").onclick = () => send("dislike");
   $("repeat").onclick = () => send("repeat");
-  $("shuffle").onclick = () => { send("shuffle"); toast("File d'attente mélangée"); };
+  $("shuffle").onclick = () => { send("shuffle"); toast(t("p.shuffled")); };
   $("mute").onclick = () => send("mute");
   $("art").ondblclick = () => invoke("focus_main");
   $("art").onclick = () => openPanel("queue");
@@ -633,7 +650,7 @@
     const v = Math.max(0, Math.min(100, (state.muted ? 0 : state.volume || 0) + delta));
     state.volume = v; state.muted = false;
     send("volume", v);
-    toast(`Volume ${v}%`);
+    toast(t("p.volume", { v }));
   };
   document.addEventListener("wheel", (e) => {
     if (body.classList.contains("panel")) return;
@@ -649,33 +666,33 @@
   $("home").onclick = () => invoke("focus_main");
   const applyOnTop = () => {
     $("pin").classList.toggle("on", prefs.onTop);
-    $("pin").title = prefs.onTop ? "Épinglé au premier plan (T)" : "Épingler au premier plan (T)";
+    $("pin").title = prefs.onTop ? t("p.pinned") : t("p.pin");
     invoke("pip_set_on_top", { onTop: prefs.onTop });
   };
-  $("pin").onclick = () => { prefs.onTop = !prefs.onTop; savePrefs(); applyOnTop(); toast(prefs.onTop ? "Toujours au premier plan" : "Premier plan désactivé"); };
+  $("pin").onclick = () => { prefs.onTop = !prefs.onTop; savePrefs(); applyOnTop(); toast(prefs.onTop ? t("p.onTop") : t("p.onTopOff")); };
   const applyBlur = () => body.classList.toggle("no-blur", !prefs.blur);
 
   // Drag the window from any non-interactive area
   document.addEventListener("mousedown", (e) => {
     if (e.button !== 0 || e.detail > 1) return;
-    if (e.target.closest("button, input, .row, .scroller, #art, .seg, .switch, #lyrics-body, #home-chips")) return;
+    if (e.target.closest("button, input, select, .row, .scroller, #art, .seg, .switch, #lyrics-body, #home-chips")) return;
     invoke("win_start_drag");
   });
   document.addEventListener("contextmenu", (e) => { e.preventDefault(); openPanel("settings"); });
 
   // ================================================================ panel
   const TABS = [
-    { id: "home", label: "Accueil", icon: P.home },
-    { id: "queue", label: "File", icon: P.queue },
-    { id: "playlists", label: "Playlists", icon: P.library },
-    { id: "search", label: "Recherche", icon: P.search },
-    { id: "lyrics", label: "Paroles", icon: P.lyrics },
-    { id: "settings", label: "Réglages", icon: P.settings },
+    { id: "home", label: "p.tabHome", icon: P.home },
+    { id: "queue", label: "p.tabQueue", icon: P.queue },
+    { id: "playlists", label: "p.tabPlaylists", icon: P.library },
+    { id: "search", label: "p.tabSearch", icon: P.search },
+    { id: "lyrics", label: "p.tabLyrics", icon: P.lyrics },
+    { id: "settings", label: "p.tabSettings", icon: P.settings },
   ];
   let activeTab = null;
   let savedSize = null;
-  for (const t of TABS) {
-    $("tabs").append(h("button", { class: "tab", "data-tab": t.id, title: t.label, onclick: () => openPanel(t.id) }, svg(t.icon), h("span", { class: "lbl" }, t.label)));
+  for (const tb of TABS) {
+    $("tabs").append(h("button", { class: "tab", "data-tab": tb.id, "data-i18n-title": tb.label, onclick: () => openPanel(tb.id) }, svg(tb.icon), h("span", { class: "lbl", "data-i18n": tb.label })));
   }
 
   const MIN_PANEL_W = 340, MIN_PANEL_H = 420;
@@ -723,17 +740,17 @@
     lastQueueKey = key;
     const scroll = list.scrollTop;
     list.replaceChildren();
-    if (!items.length) { list.append(h("div", { class: "none" }, "La file d'attente est vide.\nLancez une playlist ou une recherche.")); return; }
+    if (!items.length) { list.append(h("div", { class: "none" }, t("p.queueEmpty"))); return; }
     let currentRow = null, automixShown = false;
     for (const it of items) {
-      if (it.automix && !automixShown) { automixShown = true; list.append(h("div", { class: "section" }, "Lecture automatique")); }
+      if (it.automix && !automixShown) { automixShown = true; list.append(h("div", { class: "section" }, t("p.autoplay"))); }
       const row = h("div", { class: "row" + (it.current ? " current" : ""), onclick: () => send("queuePlay", it.i), title: `${it.title} — ${it.artist}` },
         h("div", { class: "thumb", style: it.thumb ? `background-image:${cssUrl(it.thumb)}` : "" }, it.current ? h("div", { class: "eq" }, h("i"), h("i"), h("i")) : it.thumb ? null : svg(P.note)),
         h("div", { class: "rtxt" }, h("div", { class: "rt" }, it.title), h("div", { class: "rs" }, it.artist)),
         h("div", { class: "meta" }, it.duration || ""),
         it.current ? null : h("div", { class: "acts" },
-          iconBtn(P.playNext, "Lire ensuite", () => { send("queuePlayNext", it.i); toast("Sera lu ensuite"); }),
-          iconBtn(P.remove, "Retirer de la file", () => { send("queueRemove", it.i); toast("Retiré de la file"); })));
+          iconBtn(P.playNext, t("p.playNext"), () => { send("queuePlayNext", it.i); toast(t("c.willPlayNext")); }),
+          iconBtn(P.remove, t("p.removeQueue"), () => { send("queueRemove", it.i); toast(t("p.removed")); })));
       if (it.current) currentRow = row;
       list.append(row);
     }
@@ -749,16 +766,16 @@
     list.replaceChildren();
     const items = playlists.filter((p) => !q || p.title.toLowerCase().includes(q));
     if (!items.length) {
-      list.append(h("div", { class: "none" }, playlists.length ? "Aucune playlist ne correspond." : "Connectez-vous à YouTube Music pour voir vos playlists."));
+      list.append(h("div", { class: "none" }, playlists.length ? t("p.noPlMatch") : t("p.signIn")));
       return;
     }
     for (const p of items) {
-      list.append(h("div", { class: "row" + (p.liked ? " liked" : ""), onclick: () => { send("playlist", { id: p.id, shuffle: false }); toast(`Lecture : ${p.title}`); closePanel(); } },
+      list.append(h("div", { class: "row" + (p.liked ? " liked" : ""), onclick: () => { send("playlist", { id: p.id, shuffle: false }); toast(t("p.playing", { title: p.title })); closePanel(); } },
         h("div", { class: "thumb" }, svg(p.liked ? P.heart : P.queue)),
         h("div", { class: "rtxt" }, h("div", { class: "rt" }, p.title), p.subtitle ? h("div", { class: "rs" }, p.subtitle) : null),
         h("div", { class: "acts" },
-          iconBtn(P.shuffle, "Lecture aléatoire", () => { send("playlist", { id: p.id, shuffle: true }); toast(`Aléatoire : ${p.title}`); closePanel(); }),
-          iconBtn(P.play, "Lire", () => { send("playlist", { id: p.id, shuffle: false }); toast(`Lecture : ${p.title}`); closePanel(); }))));
+          iconBtn(P.shuffle, t("p.shufflePl"), () => { send("playlist", { id: p.id, shuffle: true }); toast(t("p.shuffling", { title: p.title })); closePanel(); }),
+          iconBtn(P.play, t("p.play"), () => { send("playlist", { id: p.id, shuffle: false }); toast(t("p.playing", { title: p.title })); closePanel(); }))));
     }
   }
   $("pl-filter").addEventListener("input", renderPlaylists);
@@ -785,16 +802,16 @@
     const list = $("search-list");
     list.replaceChildren();
     if (r.error) { list.append(h("div", { class: "none" }, r.error)); return; }
-    if (!r.results || !r.results.length) { list.append(h("div", { class: "none" }, `Aucun résultat pour « ${r.query} »`)); return; }
+    if (!r.results || !r.results.length) { list.append(h("div", { class: "none" }, t("p.noResults", { q: r.query }))); return; }
     let section = null;
     for (const it of r.results) {
       if (it.section && it.section !== section) { section = it.section; list.append(h("div", { class: "section" }, section)); }
-      list.append(h("div", { class: "row", onclick: () => { send("refPlay", { src: "search", i: it.i }); toast(`Lecture : ${it.title}`); } },
+      list.append(h("div", { class: "row", onclick: () => { send("refPlay", { src: "search", i: it.i }); toast(t("p.playing", { title: it.title })); } },
         h("div", { class: "thumb", style: it.thumb ? `background-image:${cssUrl(it.thumb)}` : "" }, it.thumb ? null : svg(P.note)),
         h("div", { class: "rtxt" }, h("div", { class: "rt" }, it.title), h("div", { class: "rs" }, it.subtitle || "")),
         h("div", { class: "acts" },
-          iconBtn(P.playNext, "Lire ensuite", () => send("refPlayNext", { src: "search", i: it.i })),
-          iconBtn(P.addQueue, "Ajouter à la file d'attente", () => send("refAddQueue", { src: "search", i: it.i })))));
+          iconBtn(P.playNext, t("p.playNext"), () => send("refPlayNext", { src: "search", i: it.i })),
+          iconBtn(P.addQueue, t("p.addQueue"), () => send("refAddQueue", { src: "search", i: it.i })))));
     }
   }
 
@@ -816,7 +833,7 @@
       $("lyrics-src").textContent = r.source || "";
       bodyEl.parentElement.scrollTop = 0;
     } else {
-      bodyEl.replaceChildren(h("div", { class: "none" }, r.idle ? "Aucun titre en lecture." : "Paroles indisponibles pour ce titre."));
+      bodyEl.replaceChildren(h("div", { class: "none" }, r.idle ? t("p.noTrack") : t("p.noLyrics")));
       $("lyrics-src").textContent = "";
       if (!r.idle) lyricsFor = null;
     }
@@ -830,10 +847,10 @@
     if (typeof mode === "number") {
       sleepAt = Date.now() + mode * 60000;
       sleepTotal = mode * 60000;
-      sleepTimer = setTimeout(() => { send("pause"); sleepMode = null; updateSleepBadge(); toast("Minuterie : lecture en pause"); }, mode * 60000);
-      toast(`Pause dans ${mode} min`);
-    } else if (mode === "track") toast("Pause à la fin du titre");
-    else toast("Minuterie désactivée");
+      sleepTimer = setTimeout(() => { send("pause"); sleepMode = null; updateSleepBadge(); toast(t("p.sleepDone")); }, mode * 60000);
+      toast(t("p.pauseInMin", { n: mode }));
+    } else if (mode === "track") toast(t("p.pauseEnd"));
+    else toast(t("p.timerOff"));
     updateSleepBadge();
     if (activeTab === "settings") renderSettings();
   };
@@ -852,15 +869,35 @@
     hide: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z",
     minimize: "M6 19h12v2H6z",
     gear: P.settings,
+    lang: "M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z",
     keyboard: "M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z",
     like: "M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z",
     dislike: "M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z",
   };
   let appSnap = null;
-  window.cmSettings = (snap) => { appSnap = snap; if (activeTab === "settings") renderSettings(); };
+  const setLang = (code) => {
+    const next = I18N.LANGS.includes(code) ? code : I18N.resolve(code);
+    if (next === lang) return false;
+    lang = next;
+    applyI18n();
+    // Re-render everything that holds translated text.
+    if (state && "hasTrack" in state) { lastTitle = null; onState(state); }
+    applyOnTop();
+    if (activeTab === "queue") { lastQueueKey = ""; send("watchQueue", true); }
+    if (activeTab === "playlists") renderPlaylists();
+    if (activeTab === "lyrics") { lyricsFor = null; requestLyrics(); }
+    if (activeTab === "home" && homeData) renderHome(homeData, true);
+    return true;
+  };
+  window.cmSettings = (snap) => {
+    if (!snap) return;
+    appSnap = snap;
+    if (snap.lang) setLang(snap.lang);
+    if (activeTab === "settings") renderSettings();
+  };
   const loadAppSettings = async () => {
     const snap = await invoke("get_settings");
-    if (snap) { appSnap = snap; if (activeTab === "settings") renderSettings(); }
+    if (snap) window.cmSettings(snap);
   };
   const setApp = (patch) => invoke("set_settings", { patch }).then((snap) => { if (snap) window.cmSettings(snap); });
 
@@ -873,8 +910,16 @@
   const toggleRow = (icon, title, desc, on, onToggle) =>
     h("div", { class: "set click", onclick: onToggle }, h("div", { class: "si" }, svg(icon)),
       h("div", { class: "sl" }, h("div", { class: "st" }, title), desc ? h("div", { class: "sd" }, desc) : null), sw(on));
-  const sleepDesc = () => typeof sleepMode === "number" ? `Pause dans ${fmt((sleepAt - Date.now()) / 1000)}` : sleepMode === "track" ? "Pause à la fin du titre" : "Arrête la lecture automatiquement";
+  const sleepDesc = () => typeof sleepMode === "number" ? t("p.pauseIn", { t: fmt((sleepAt - Date.now()) / 1000) }) : sleepMode === "track" ? t("p.pauseEnd") : t("p.sleepDesc");
   let sleepTotal = 0;
+  const langRow = (app) => {
+    const detected = I18N.NAMES[I18N.resolve((appSnap && (appSnap.detectedLang || appSnap.lang)) || navigator.language)];
+    const cur = app.language || "auto";
+    const sel = h("select", { class: "lang-sel", onchange: (e) => setApp({ language: e.target.value }) },
+      [["auto", t("c.auto", { name: detected })], ...I18N.LANGS.map((c) => [c, I18N.NAMES[c]])].map(([v, label]) =>
+        h("option", { value: v, selected: v === cur }, label)));
+    return h("div", { class: "set" }, h("div", { class: "si" }, svg(SI.lang)), h("div", { class: "sl" }, h("div", { class: "st" }, t("c.language"))), sel);
+  };
 
   function renderSettings() {
     const el = $("settings");
@@ -888,52 +933,53 @@
         h("div", { class: "np" }, h("div", { class: "na", style: state.art ? `background-image:${cssUrl(state.art)}` : "" }),
           h("div", { class: "sl", style: "min-width:0" }, h("div", { class: "nt" }, state.title || "—"), h("div", { class: "nr" }, [state.artist, state.album].filter(Boolean).join(" · ")))),
         h("div", { class: "tiles" },
-          h("button", { class: "tile" + (state.liked ? " on" : ""), onclick: () => send("like") }, svg(SI.like), "J'aime"),
-          h("button", { class: "tile" + (state.disliked ? " on" : ""), onclick: () => send("dislike") }, svg(SI.dislike), "Je n'aime pas"),
-          h("button", { class: "tile", onclick: () => { send("radio"); toast("Radio lancée"); } }, svg(P.radio), "Radio"),
-          h("button", { class: "tile", onclick: copyLink }, svg(P.link), "Copier le lien"))) : null,
+          h("button", { class: "tile" + (state.liked ? " on" : ""), onclick: () => send("like") }, svg(SI.like), t("p.like")),
+          h("button", { class: "tile" + (state.disliked ? " on" : ""), onclick: () => send("dislike") }, svg(SI.dislike), t("p.dislike")),
+          h("button", { class: "tile", onclick: () => { send("radio"); toast(t("p.radioStarted")); } }, svg(P.radio), t("p.radio")),
+          h("button", { class: "tile", onclick: copyLink }, svg(P.link), t("p.copyLink")))) : null,
 
-      group("Minuterie de veille",
+      group(t("p.sleepTimer"),
         h("div", { class: "set stack" },
-          head(SI.timer, sleepActive ? "Minuterie active" : "Minuterie", sleepDesc(),
-            sleepActive ? h("button", { class: "tile", style: "flex-direction:row;padding:6px 10px", onclick: () => setSleep(null) }, "Annuler") : null),
+          head(SI.timer, sleepActive ? t("p.timerActive") : t("p.timer"), sleepDesc(),
+            sleepActive ? h("button", { class: "tile", style: "flex-direction:row;padding:6px 10px", onclick: () => setSleep(null) }, t("p.cancel")) : null),
           typeof sleepMode === "number" ? h("div", { class: "sleep-bar" }, h("div", { id: "sleep-fill", style: `width:${Math.max(0, 100 * (sleepAt - Date.now()) / (sleepTotal || 1))}%` })) : null,
-          seg([[15, "15 min"], [30, "30 min"], [45, "45 min"], [60, "1 h"], ["track", "Fin du titre"]], sleepMode, setSleep))),
+          seg([[15, t("p.minutes", { n: 15 })], [30, t("p.minutes", { n: 30 })], [45, t("p.minutes", { n: 45 })], [60, t("p.oneHour")], ["track", t("p.endOfTrack")]], sleepMode, setSleep))),
 
-      group("Lecture",
-        h("div", { class: "set stack" }, head(SI.speed, "Vitesse de lecture", null),
-          seg([[0.75, "0.75×"], [1, "Normale"], [1.25, "1.25×"], [1.5, "1.5×"], [2, "2×"]], state.rate || 1, (v) => { send("rate", v); state.rate = v; renderSettings(); })),
-        h("div", { class: "set stack" }, head(SI.skip, "Saut avant / arrière", "Flèches ← → et molette sur la barre de progression"),
-          seg([[5, "5 s"], [10, "10 s"], [15, "15 s"], [30, "30 s"]], prefs.seekStep, (v) => { prefs.seekStep = v; savePrefs(); renderSettings(); }))),
+      group(t("p.playback"),
+        h("div", { class: "set stack" }, head(SI.speed, t("p.speed"), null),
+          seg([[0.75, "0.75×"], [1, t("p.normal")], [1.25, "1.25×"], [1.5, "1.5×"], [2, "2×"]], state.rate || 1, (v) => { send("rate", v); state.rate = v; renderSettings(); })),
+        h("div", { class: "set stack" }, head(SI.skip, t("p.skip"), t("p.skipDesc")),
+          seg([5, 10, 15, 30].map((n) => [n, t("p.seconds", { n })]), prefs.seekStep, (v) => { prefs.seekStep = v; savePrefs(); renderSettings(); }))),
 
-      group("Fenêtre",
-        toggleRow(SI.pin, "Toujours au premier plan", "Reste au-dessus des autres fenêtres (T)", prefs.onTop, () => { prefs.onTop = !prefs.onTop; savePrefs(); applyOnTop(); renderSettings(); }),
-        h("div", { class: "set stack" }, head(P.open, "Position", "Cliquez sur un coin de l'écran"),
-          h("div", { class: "screen" }, ["tl", "tr", "bl", "br"].map((c) => h("button", { class: c, title: { tl: "Haut gauche", tr: "Haut droite", bl: "Bas gauche", br: "Bas droite" }[c], onclick: () => invoke("pip_snap", { corner: c }) })))),
-        h("div", { class: "set stack" }, head(SI.minimize, "Taille", null),
+      group(t("p.window"),
+        toggleRow(SI.pin, t("p.onTop"), t("p.onTopDesc"), prefs.onTop, () => { prefs.onTop = !prefs.onTop; savePrefs(); applyOnTop(); renderSettings(); }),
+        h("div", { class: "set stack" }, head(P.open, t("p.position"), t("p.positionDesc")),
+          h("div", { class: "screen" }, ["tl", "tr", "bl", "br"].map((c) => h("button", { class: c, title: t("p." + c), onclick: () => invoke("pip_snap", { corner: c }) })))),
+        h("div", { class: "set stack" }, head(SI.minimize, t("p.size"), null),
           h("div", { class: "sizes" },
-            [["s", "Barre", 40, 8, [400, 52]], ["m", "Compact", 40, 16, [440, 160]], ["l", "Carte", 24, 34, [340, 480]]].map(([id, label, w, hh, sz]) =>
+            [["s", t("p.sizeBar"), 40, 8, [400, 52]], ["m", t("p.sizeCompact"), 40, 16, [440, 160]], ["l", t("p.sizeCard"), 24, 34, [340, 480]]].map(([id, label, w, hh, sz]) =>
               h("button", { class: "size", onclick: () => { savedSize = null; closePanel(); invoke("pip_set_size", { width: sz[0], height: sz[1] }); } }, sizeShape(w, hh), label))))),
 
-      group("Apparence",
-        toggleRow(SI.blur, "Fond flouté", "Couleurs de la pochette en arrière-plan", prefs.blur, () => { prefs.blur = !prefs.blur; savePrefs(); applyBlur(); renderSettings(); }),
-        toggleRow(SI.text, "Titre défilant", "Fait défiler les titres trop longs", prefs.marquee, () => { prefs.marquee = !prefs.marquee; savePrefs(); updateMarquee(); renderSettings(); })),
+      group(t("p.appearance"),
+        app ? langRow(app) : null,
+        toggleRow(SI.blur, t("p.blur"), t("p.blurDesc"), prefs.blur, () => { prefs.blur = !prefs.blur; savePrefs(); applyBlur(); renderSettings(); }),
+        toggleRow(SI.text, t("p.marquee"), t("p.marqueeDesc"), prefs.marquee, () => { prefs.marquee = !prefs.marquee; savePrefs(); updateMarquee(); renderSettings(); })),
 
-      group("Application",
-        app ? toggleRow(SI.hide, "Masquer la grande fenêtre", "Pendant que le mini lecteur est ouvert", app.hideMainInPip, () => setApp({ hideMainInPip: !app.hideMainInPip })) : null,
-        app ? toggleRow(SI.minimize, "Réduire en mini lecteur", "Réduire la grande fenêtre ouvre le mini lecteur", app.minimizeToPip, () => setApp({ minimizeToPip: !app.minimizeToPip })) : null,
+      group(t("c.application"),
+        app ? toggleRow(SI.hide, t("p.hideMain"), t("p.hideMainDesc"), app.hideMainInPip, () => setApp({ hideMainInPip: !app.hideMainInPip })) : null,
+        app ? toggleRow(SI.minimize, t("c.minToPip"), t("p.minToPipDesc"), app.minimizeToPip, () => setApp({ minimizeToPip: !app.minimizeToPip })) : null,
         h("div", { class: "set click", onclick: () => invoke("open_main_settings") }, h("div", { class: "si" }, svg(SI.gear)),
-          h("div", { class: "sl" }, h("div", { class: "st" }, "Paramètres de l'application"), h("div", { class: "sd" }, "Démarrage, zone de notification, zoom, à propos…")),
+          h("div", { class: "sl" }, h("div", { class: "st" }, t("p.appSettings")), h("div", { class: "sd" }, t("p.appSettingsDesc"))),
           h("div", { class: "chev" }, svg(CHEV)))),
 
       h("div", { class: "sg" }, h("div", { class: "sg-c" },
         h("details", { class: "keys-d" },
-          h("summary", { class: "set click" }, h("div", { class: "si" }, svg(SI.keyboard)), h("div", { class: "sl" }, h("div", { class: "st" }, "Raccourcis clavier")), h("div", { class: "chev" }, svg(CHEV))),
+          h("summary", { class: "set click" }, h("div", { class: "si" }, svg(SI.keyboard)), h("div", { class: "sl" }, h("div", { class: "st" }, t("p.shortcuts"))), h("div", { class: "chev" }, svg(CHEV))),
           h("div", { class: "keys" },
-            ...[["Espace", "Lecture / pause"], ["Ctrl ← / →", "Titre précédent / suivant"], ["← / →", "Reculer / avancer"], ["↑ / ↓", "Volume"],
-              ["M", "Muet"], ["L", "J'aime"], ["S", "Aléatoire"], ["R", "Répéter"], ["T", "Premier plan"],
-              ["H", "Accueil"], ["Q", "File d'attente"], ["P", "Playlists"], ["F", "Recherche"], ["Y", "Paroles"],
-              ["Clic droit", "Réglages"], ["2× clic pochette", "Revenir à l'app"], ["Échap", "Fermer le panneau"]]
+            ...[[t("c.space"), t("p.kPlayPause")], ["Ctrl ← / →", t("p.kPrevNext")], ["← / →", t("p.kSeek")], ["↑ / ↓", t("p.kVolume")],
+              ["M", t("p.kMute")], ["L", t("p.like")], ["S", t("p.kShuffle")], ["R", t("p.kRepeat")], ["T", t("p.kOnTop")],
+              ["H", t("p.tabHome")], ["Q", t("p.kQueue")], ["P", t("p.tabPlaylists")], ["F", t("p.tabSearch")], ["Y", t("p.tabLyrics")],
+              [t("p.kRightClick"), t("p.tabSettings")], [t("p.kDblArt"), t("p.kBackApp")], [t("c.esc"), t("p.kClosePanel")]]
               .flatMap(([k, d]) => [h("span", {}, h("kbd", {}, k)), h("span", {}, d)]))))));
     el.scrollTop = keep;
   }
@@ -944,12 +990,12 @@
     if (d && sleepMode) d.textContent = sleepDesc();
   }
   async function copyLink() {
-    if (!state.videoId) return toast("Aucun titre en lecture");
+    if (!state.videoId) return toast(t("p.noTrackToast"));
     const url = `https://music.youtube.com/watch?v=${state.videoId}`;
-    try { await navigator.clipboard.writeText(url); toast("Lien copié"); }
+    try { await navigator.clipboard.writeText(url); toast(t("p.linkCopied")); }
     catch (_) {
       const ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = url; body.append(ta); ta.select();
-      document.execCommand("copy"); ta.remove(); toast("Lien copié");
+      document.execCommand("copy"); ta.remove(); toast(t("p.linkCopied"));
     }
   }
 
@@ -979,8 +1025,8 @@
   };
   const scrollStrip = (strip, dir) => strip.scrollBy({ left: dir * strip.clientWidth * 0.85 });
   const navFor = (strip) => {
-    const prev = iconBtn("M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z", "Précédent", () => scrollStrip(strip, -1));
-    const next = iconBtn("M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z", "Suivant", () => scrollStrip(strip, 1));
+    const prev = iconBtn("M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z", t("p.prev"), () => scrollStrip(strip, -1));
+    const next = iconBtn("M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z", t("p.next"), () => scrollStrip(strip, 1));
     const sync = () => {
       prev.disabled = strip.scrollLeft <= 2;
       next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
@@ -990,7 +1036,7 @@
     new ResizeObserver(sync).observe(strip);
     return h("div", { class: "nav" }, prev, next);
   };
-  const play = (it) => { send("refPlay", { src: "home", i: it.i }); toast(`Lecture : ${it.title}`); };
+  const play = (it) => { send("refPlay", { src: "home", i: it.i }); toast(t("p.playing", { title: it.title })); };
   const addQueue = (it) => send("refAddQueue", { src: "home", i: it.i });
 
   function renderHome(r, cached) {
@@ -999,13 +1045,13 @@
     if (activeTab !== "home") return;
     const chips = $("home-chips");
     chips.replaceChildren(
-      h("button", { class: "chip icon", title: "Actualiser", onclick: () => requestHome(true) }, svg(P.refresh)),
+      h("button", { class: "chip icon", title: t("p.refresh"), onclick: () => requestHome(true) }, svg(P.refresh)),
       ...(r.chips || []).map((c) => h("button", { class: "chip" + (c.on ? " on" : ""), onclick: () => requestHome(true, c.i) }, c.title)));
     const list = $("home-list");
     const keep = list.parentElement ? list.scrollTop : 0;
     list.replaceChildren();
     if (r.error) { list.append(h("div", { class: "none" }, r.error)); return; }
-    if (!r.shelves || !r.shelves.length) { list.append(h("div", { class: "none" }, "Rien à afficher pour le moment.")); return; }
+    if (!r.shelves || !r.shelves.length) { list.append(h("div", { class: "none" }, t("p.nothingHome"))); return; }
     const size = cardSize();
     for (const sh of r.shelves) {
       const rowsOnly = sh.items.every((it) => it.kind === "row");
@@ -1021,15 +1067,15 @@
             h("div", { class: "play-ov" }, svg(P.play)),
             h("div", { class: "rtxt" }, h("div", { class: "rt" }, it.title), h("div", { class: "rs" }, it.subtitle || "")),
             h("div", { class: "acts" },
-              iconBtn(P.playNext, "Lire ensuite", () => send("refPlayNext", { src: "home", i: it.i })),
-              iconBtn(P.addQueue, "Ajouter à la file d'attente", () => addQueue(it))))));
+              iconBtn(P.playNext, t("p.playNext"), () => send("refPlayNext", { src: "home", i: it.i })),
+              iconBtn(P.addQueue, t("p.addQueue"), () => addQueue(it))))));
       } else {
         strip = h("div", { class: "strip", style: `--card:${size}px` }, sh.items.map((it) =>
           h("div", { class: "card" + (it.round ? " round" : "") + (it.wide ? " wide" : ""), title: `${it.title}${it.subtitle ? " — " + it.subtitle : ""}`, onclick: () => play(it) },
             h("div", { class: "cimg" + (it.thumb ? "" : " empty"), style: it.thumb ? `background-image:${cssUrl(it.thumb)}` : "" },
               it.thumb ? null : svg(P.note),
-              h("button", { class: "cbtn cqueue", title: "Ajouter à la file d'attente", onclick: (e) => { e.stopPropagation(); addQueue(it); } }, svg(P.addQueue)),
-              h("button", { class: "cbtn cplay", title: "Lire", onclick: (e) => { e.stopPropagation(); play(it); } }, svg(P.play))),
+              h("button", { class: "cbtn cqueue", title: t("p.addQueue"), onclick: (e) => { e.stopPropagation(); addQueue(it); } }, svg(P.addQueue)),
+              h("button", { class: "cbtn cplay", title: t("p.play"), onclick: (e) => { e.stopPropagation(); play(it); } }, svg(P.play))),
             h("div", { class: "ct" }, it.title),
             it.subtitle ? h("div", { class: "cs" }, it.subtitle) : null)));
       }
@@ -1105,7 +1151,7 @@
     else if (e.key === "ArrowUp" && !body.classList.contains("panel")) { e.preventDefault(); nudgeVolume(5); }
     else if (e.key === "ArrowDown" && !body.classList.contains("panel")) { e.preventDefault(); nudgeVolume(-5); }
     else if (k === "m") send("mute");
-    else if (k === "l") { send("like"); toast(state.liked ? "J'aime retiré" : "Ajouté aux titres J'aime"); }
+    else if (k === "l") { send("like"); toast(state.liked ? t("p.unliked") : t("p.liked")); }
     else if (k === "s") $("shuffle").click();
     else if (k === "r") send("repeat");
     else if (k === "t") $("pin").click();
@@ -1117,10 +1163,12 @@
   });
 
   // ================================================================ init
+  applyI18n();
   layout();
   applyOnTop();
   applyBlur();
   invoke("pip_ready");
+  loadAppSettings();
 })();
 </script>
 </body>

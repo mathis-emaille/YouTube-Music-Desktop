@@ -21,6 +21,7 @@ fn main() {
             "clear_data",
             "app_quit",
             "open_main_settings",
+            "set_detected_lang",
             "check_update",
             "install_update",
         ]),

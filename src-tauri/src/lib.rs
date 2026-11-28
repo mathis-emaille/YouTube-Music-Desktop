@@ -15,6 +15,8 @@ pub(crate) const PIP: &str = "pip";
 
 /// Script injected into the YouTube Music page: custom title bar + player bridge.
 const YTM_INJECT: &str = include_str!("../inject/ytm.js");
+/// Shared UI translations, also loaded by the mini player (`ui/i18n.js`).
+const I18N_JS: &str = include_str!("../../ui/i18n.js");
 
 /// WebView2 shares one environment per process, so every webview must use the same args.
 /// We keep wry's defaults and allow autoplay so playlists started from the mini player play.
@@ -383,12 +385,14 @@ pub fn run() {
             settings::clear_data,
             settings::app_quit,
             settings::open_main_settings,
+            settings::set_detected_lang,
             updater::check_update,
             updater::install_update
         ])
         .setup(|app| {
             let loaded = settings::load(app.handle());
             app.manage(settings::SettingsState(Mutex::new(loaded)));
+            app.manage(settings::DetectedLang::default());
             settings::build_tray(app)?;
             app.manage(updater::PendingUpdate::default());
             updater::spawn_auto_check(app.handle());
@@ -408,6 +412,7 @@ pub fn run() {
             .background_color(Color(9, 9, 9, 255))
             .additional_browser_args(BROWSER_ARGS)
             .disable_drag_drop_handler()
+            .initialization_script(I18N_JS)
             .initialization_script(YTM_INJECT)
             .build()?;
 

@@ -30,6 +30,8 @@ pub struct Settings {
     pub zoom: f64,
     /// Check GitHub Releases for updates in the background.
     pub auto_update: bool,
+    /// UI language: "auto" (follow YouTube Music) or a code from `LANGS`.
+    pub language: String,
 }
 
 impl Default for Settings {
@@ -41,11 +43,78 @@ impl Default for Settings {
             start_minimized: true,
             zoom: 1.0,
             auto_update: true,
+            language: "auto".into(),
         }
     }
 }
 
 pub struct SettingsState(pub Mutex<Settings>);
+
+/// Language reported by the YouTube Music page (follows the Google account).
+#[derive(Default)]
+pub struct DetectedLang(pub Mutex<String>);
+
+pub const LANGS: [&str; 6] = ["en", "fr", "es", "de", "pt-BR", "zh-CN"];
+
+/// Maps any locale code to a supported UI language.
+pub fn resolve_lang(code: &str) -> &'static str {
+    let c = code.to_ascii_lowercase();
+    if c.starts_with("fr") {
+        "fr"
+    } else if c.starts_with("es") {
+        "es"
+    } else if c.starts_with("de") {
+        "de"
+    } else if c.starts_with("pt") {
+        "pt-BR"
+    } else if c.starts_with("zh") {
+        "zh-CN"
+    } else {
+        "en"
+    }
+}
+
+fn detected<R: Runtime>(app: &AppHandle<R>) -> String {
+    app.try_state::<DetectedLang>()
+        .and_then(|s| s.0.lock().ok().map(|g| g.clone()))
+        .unwrap_or_default()
+}
+
+pub fn effective_lang<R: Runtime>(app: &AppHandle<R>) -> &'static str {
+    let s = current(app);
+    if s.language != "auto" && !s.language.is_empty() {
+        return resolve_lang(&s.language);
+    }
+    let d = detected(app);
+    if !d.is_empty() {
+        return resolve_lang(&d);
+    }
+    sys_locale().map(|l| resolve_lang(&l)).unwrap_or("en")
+}
+
+/// Windows user UI language (used until the page reports its own).
+fn sys_locale() -> Option<String> {
+    static CACHE: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    CACHE.get_or_init(read_sys_locale).clone()
+}
+
+fn read_sys_locale() -> Option<String> {
+    std::env::var("LANG").ok().filter(|v| !v.is_empty()).or_else(|| {
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            let out = std::process::Command::new("powershell")
+                .args(["-NoProfile", "-Command", "(Get-UICulture).Name"])
+                .creation_flags(0x0800_0000)
+                .output()
+                .ok()?;
+            let s = String::from_utf8_lossy(&out.stdout).trim().to_string();
+            (!s.is_empty()).then_some(s)
+        }
+        #[cfg(not(windows))]
+        None
+    })
+}
 
 fn settings_path<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
     app.path().app_config_dir().ok().map(|p| p.join("settings.json"))
@@ -85,6 +154,9 @@ fn snapshot<R: Runtime>(app: &AppHandle<R>) -> Value {
     json!({
         "settings": current(app),
         "autostart": app.autolaunch().is_enabled().unwrap_or(false),
+        "lang": effective_lang(app),
+        "detectedLang": resolve_lang(&detected(app)),
+        "langs": LANGS,
         "about": {
             "name": info.name,
             "version": info.version.to_string(),
@@ -167,11 +239,34 @@ pub fn set_settings<R: Runtime>(app: AppHandle<R>, patch: Value) -> Value {
     }
     save(&app, &next);
     apply_zoom(&app);
+    broadcast(&app)
+}
 
-    let snap = snapshot(&app);
-    eval_in(&app, MAIN, &format!("window.__ytMusic && window.__ytMusic.onSettings({snap})"));
-    eval_in(&app, PIP, &format!("window.cmSettings && window.cmSettings({snap})"));
+/// Pushes the settings snapshot to both webviews and relabels the tray.
+fn broadcast<R: Runtime>(app: &AppHandle<R>) -> Value {
+    let snap = snapshot(app);
+    eval_in(app, MAIN, &format!("window.__ytMusic && window.__ytMusic.onSettings({snap})"));
+    eval_in(app, PIP, &format!("window.cmSettings && window.cmSettings({snap})"));
+    refresh_tray(app);
     snap
+}
+
+/// Called by the YouTube Music page with its own language (Google account setting).
+#[tauri::command]
+pub fn set_detected_lang<R: Runtime>(app: AppHandle<R>, lang: String) {
+    let lang: String = lang.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_').take(16).collect();
+    let before = effective_lang(&app);
+    if let Some(state) = app.try_state::<DetectedLang>() {
+        if let Ok(mut g) = state.0.lock() {
+            if *g == lang {
+                return;
+            }
+            *g = lang;
+        }
+    }
+    if effective_lang(&app) != before {
+        broadcast(&app);
+    }
 }
 
 #[tauri::command]
@@ -224,15 +319,30 @@ pub async fn open_main_settings<R: Runtime>(app: AppHandle<R>) {
 // Tray
 // ---------------------------------------------------------------------------
 
-pub fn build_tray(app: &tauri::App) -> tauri::Result<()> {
-    let show = MenuItem::with_id(app, "show", "Afficher YouTube Music", true, None::<&str>)?;
-    let pip = MenuItem::with_id(app, "pip", "Mini lecteur", true, None::<&str>)?;
-    let toggle = MenuItem::with_id(app, "toggle", "Lecture / Pause", true, None::<&str>)?;
-    let prev = MenuItem::with_id(app, "prev", "Précédent", true, None::<&str>)?;
-    let next = MenuItem::with_id(app, "next", "Suivant", true, None::<&str>)?;
-    let settings = MenuItem::with_id(app, "settings", "Paramètres…", true, None::<&str>)?;
-    let quit_item = MenuItem::with_id(app, "quit", "Quitter", true, None::<&str>)?;
-    let menu = Menu::with_items(
+const TRAY_ID: &str = "youtube-music";
+
+/// Tray labels: show, mini player, play/pause, previous, next, settings, quit.
+fn tray_labels(lang: &str) -> [&'static str; 7] {
+    match lang {
+        "fr" => ["Afficher YouTube Music", "Mini lecteur", "Lecture / Pause", "Précédent", "Suivant", "Paramètres…", "Quitter"],
+        "es" => ["Mostrar YouTube Music", "Minirreproductor", "Reproducir / Pausar", "Anterior", "Siguiente", "Configuración…", "Salir"],
+        "de" => ["YouTube Music anzeigen", "Mini-Player", "Wiedergabe / Pause", "Zurück", "Weiter", "Einstellungen…", "Beenden"],
+        "pt-BR" => ["Mostrar YouTube Music", "Miniplayer", "Reproduzir / Pausar", "Anterior", "Próxima", "Configurações…", "Sair"],
+        "zh-CN" => ["显示 YouTube Music", "迷你播放器", "播放 / 暂停", "上一首", "下一首", "设置…", "退出"],
+        _ => ["Show YouTube Music", "Mini player", "Play / Pause", "Previous", "Next", "Settings…", "Quit"],
+    }
+}
+
+fn tray_menu<R: Runtime, M: Manager<R>>(app: &M, lang: &str) -> tauri::Result<Menu<R>> {
+    let l = tray_labels(lang);
+    let show = MenuItem::with_id(app, "show", l[0], true, None::<&str>)?;
+    let pip = MenuItem::with_id(app, "pip", l[1], true, None::<&str>)?;
+    let toggle = MenuItem::with_id(app, "toggle", l[2], true, None::<&str>)?;
+    let prev = MenuItem::with_id(app, "prev", l[3], true, None::<&str>)?;
+    let next = MenuItem::with_id(app, "next", l[4], true, None::<&str>)?;
+    let settings = MenuItem::with_id(app, "settings", l[5], true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "quit", l[6], true, None::<&str>)?;
+    Menu::with_items(
         app,
         &[
             &show,
@@ -245,9 +355,20 @@ pub fn build_tray(app: &tauri::App) -> tauri::Result<()> {
             &settings,
             &quit_item,
         ],
-    )?;
+    )
+}
 
-    let mut builder = TrayIconBuilder::with_id("youtube-music")
+fn refresh_tray<R: Runtime>(app: &AppHandle<R>) {
+    if let Some(tray) = app.tray_by_id(TRAY_ID) {
+        if let Ok(menu) = tray_menu(app, effective_lang(app)) {
+            let _ = tray.set_menu(Some(menu));
+        }
+    }
+}
+
+pub fn build_tray(app: &tauri::App) -> tauri::Result<()> {
+    let menu = tray_menu(app, effective_lang(app.handle()))?;
+    let mut builder = TrayIconBuilder::with_id(TRAY_ID)
         .tooltip("YouTube Music")
         .menu(&menu)
         .show_menu_on_left_click(false)
