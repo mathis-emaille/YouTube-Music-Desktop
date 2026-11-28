@@ -1,0 +1,19 @@
+# Usage : pwsh scripts/release.ps1 3.1.1
+# Met la version à jour, commite, crée le tag vX.Y.Z et pousse : la CI construit et publie.
+param([Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version)
+$ErrorActionPreference = "Stop"
+Set-Location (Join-Path $PSScriptRoot "..")
+if (git status --porcelain) { throw "Le dépôt contient des modifications non commitées." }
+if ((git branch --show-current) -ne "main") { throw "Lancez la release depuis main." }
+
+$conf = "src-tauri/tauri.conf.json"
+(Get-Content $conf -Raw) -replace '"version": "[^"]+"', "`"version`": `"$Version`"" | Set-Content $conf -NoNewline
+$cargo = "src-tauri/Cargo.toml"
+(Get-Content $cargo -Raw) -replace '(?m)^version = "[^"]+"', "version = `"$Version`"" | Set-Content $cargo -NoNewline
+cargo update -p youtube-music --offline 2>$null | Out-Null
+
+git add $conf $cargo Cargo.lock
+git commit -m "Release: v$Version"
+git tag -a "v$Version" -m "v$Version"
+git push origin main "v$Version"
+Write-Host "v$Version poussée : approuvez le déploiement dans l'onglet Actions."
