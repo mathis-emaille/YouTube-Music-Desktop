@@ -10,10 +10,12 @@ $conf = "src-tauri/tauri.conf.json"
 (Get-Content $conf -Raw) -replace '"version": "[^"]+"', "`"version`": `"$Version`"" | Set-Content $conf -NoNewline
 $cargo = "src-tauri/Cargo.toml"
 (Get-Content $cargo -Raw) -replace '(?m)^version = "[^"]+"', "version = `"$Version`"" | Set-Content $cargo -NoNewline
-cargo update -p youtube-music --offline 2>$null | Out-Null
+$ErrorActionPreference = "Continue"
+cargo update -p youtube-music --offline 2>&1 | Out-Null
+$ErrorActionPreference = "Stop"
 
 git add $conf $cargo Cargo.lock
 git commit -s -m "Chore: Release v$Version"
 git tag -a "v$Version" -m "v$Version"
-git push origin main "v$Version"
+git push origin main "v$Version" 2>&1 | Write-Host
 Write-Host "v$Version poussée : approuvez le déploiement dans l'onglet Actions."
