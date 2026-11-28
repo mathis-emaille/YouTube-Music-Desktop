@@ -13,7 +13,7 @@ $cargo = "src-tauri/Cargo.toml"
 cargo update -p youtube-music --offline 2>$null | Out-Null
 
 git add $conf $cargo Cargo.lock
-git commit -m "Release: v$Version"
+git commit -s -m "Chore: Release v$Version"
 git tag -a "v$Version" -m "v$Version"
 git push origin main "v$Version"
 Write-Host "v$Version poussée : approuvez le déploiement dans l'onglet Actions."
