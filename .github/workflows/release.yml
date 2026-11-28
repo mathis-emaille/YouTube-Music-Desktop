@@ -46,7 +46,7 @@ jobs:
           projectPath: src-tauri
           tagName: ${{ github.ref_name }}
           releaseName: "YouTube Music ${{ github.ref_name }}"
-          releaseBody: "Téléchargez `YouTube Music_*_x64-setup.exe` ci-dessous. Les installations existantes se mettent à jour automatiquement."
+          releaseBody: "Download `YouTube.Music_*_x64-setup.exe` below and run it. Existing installations update automatically."
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
