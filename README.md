@@ -1,8 +1,8 @@
-# Clear Music
+# YouTube Music Desktop
 
 A lightweight, native YouTube Music desktop client built with Rust and Tauri v2.
 
-Clear Music wraps the YouTube Music web interface in a native webview to deliver a smaller, more efficient desktop experience without Electron.
+YouTube Music Desktop wraps the YouTube Music web interface in a native webview to deliver a smaller, more efficient desktop experience without Electron.
 
 ## Highlights
 
@@ -10,12 +10,15 @@ Clear Music wraps the YouTube Music web interface in a native webview to deliver
 - Lower memory and CPU usage compared to Electron-based clients (from **300-500MB+** down to **~3MB** 🔥)
 - Minimal attack surface - no Tauri JavaScript APIs exposed to the remote page
 - This new version focuses only on YouTube Music (no more Spotify / Deezer integration)
+- Custom title bar merged into YouTube Music's top bar (drag, double-click to maximize)
+- Always-on-top **mini player** (button in the title bar or `Ctrl+Alt+P`): resizable and responsive, from a full cover view with playlists, volume, like, shuffle and repeat down to a thin strip with only the progress bar and play controls
+- Only the few app commands needed for these features are exposed to the page (`src-tauri/capabilities`), no Tauri core APIs
 
 ## How to install
 
 Pre-built Windows installers are available on the latest release page.
 
-Just download and run the installer for your platform, and it will set up Clear Music on your system like any other app!
+Just download and run the installer for your platform, and it will set up YouTube Music Desktop on your system like any other app!
 
 ## Tech Stack
 
@@ -61,3 +64,10 @@ cargo tauri build
 See the repository `LICENSE` file for license details.
 
 Made with ❤️ by Mathis. Contributions welcome!
+## Releases & mises à jour automatiques
+
+L'app vérifie au démarrage (puis toutes les 6 h) `latest.json` de la dernière release GitHub et propose l'installation ; les paquets sont signés (minisign), la clé publique est dans `src-tauri/tauri.conf.json`.
+
+Publier une version : `pwsh scripts/release.ps1 3.1.1` (met la version à jour, commite, crée le tag et pousse). La CI construit, signe et publie la release après approbation dans l'environment `release`.
+
+Secrets de l'environment `release` : `TAURI_SIGNING_PRIVATE_KEY` (contenu de la clé privée) et `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
