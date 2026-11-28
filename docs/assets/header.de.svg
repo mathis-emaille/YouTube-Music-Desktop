@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="YouTube Music Desktop: native Windows-App mit Mini-Player im Vordergrund">
+  <title>YouTube Music Desktop: native Windows-App mit Mini-Player im Vordergrund</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16121f"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+    <radialGradient id="glow1" cx=".18" cy=".1" r=".6"><stop offset="0" stop-color="#ff0033" stop-opacity=".35"/><stop offset="1" stop-color="#ff0033" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx=".9" cy=".95" r=".55"><stop offset="0" stop-color="#7b2ff7" stop-opacity=".35"/><stop offset="1" stop-color="#7b2ff7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="eqg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff0033"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2230"/><stop offset="1" stop-color="#17151c"/></linearGradient>
+    <clipPath id="clipCard"><rect x="0" y="0" width="470" height="250" rx="18"/></clipPath>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".55"/></filter>
+    <linearGradient id="c0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f6d"/><stop offset="1" stop-color="#ffc371"/></linearGradient><linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4776e6"/><stop offset="1" stop-color="#8e54e9"/></linearGradient><linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11998e"/><stop offset="1" stop-color="#38ef7d"/></linearGradient>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #fff; }
+    .brand { font-size: 46px; font-weight: 700; letter-spacing: -.5px; }
+    .tag { font-size: 22px; fill: #d9d6e0; }
+    .sub { font-size: 16px; fill: #9a95a8; }
+    .title { font-size: 24px; font-weight: 600; }
+    .artist { font-size: 17px; fill: #b9b4c4; }
+    .small { font-size: 13px; fill: #9a95a8; letter-spacing: .6px; text-transform: uppercase; }
+    .eq { fill: url(#eqg); transform-box: fill-box; transform-origin: 50% 100%; animation: eq ease-in-out infinite alternate; opacity: .9; }
+    @keyframes eq { 0% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
+    .track { opacity: 0; animation: track 12s infinite; }
+    .t1 { animation-delay: 4.00s; } .t2 { animation-delay: 8.00s; }
+    @keyframes track { 0% { opacity: 0; transform: translateX(24px); } 4% { opacity: 1; transform: none; }
+      30% { opacity: 1; transform: none; } 34% { opacity: 0; transform: translateX(-24px); } 100% { opacity: 0; } }
+    .prog { transform-box: fill-box; transform-origin: 0 50%; animation: prog 4.00s linear infinite; }
+    @keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .ring { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: 1; } }
+    .pip { animation: pip 12s ease-in-out infinite; }
+    @keyframes pip { 0%,45% { transform: translate(0,0); } 50%,95% { transform: translate(0,6px); } 100% { transform: translate(0,0); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .t0 { opacity: 1; } }
+  </style>
+
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#glow1)"/>
+  <rect width="1200" height="420" fill="url(#glow2)"/>
+
+  <!-- Marque -->
+  <g transform="translate(70 118)">
+    <g class="ring"><circle cx="34" cy="34" r="34" fill="#ff0033"/>
+      <circle cx="34" cy="34" r="19" fill="none" stroke="#fff" stroke-width="3.5"/>
+      <path d="M28 25 L44 34 L28 43 Z" fill="#fff"/></g>
+    <text x="88" y="48" class="brand">YouTube Music</text>
+    <text x="0" y="118" class="tag">Die native YouTube-Music-App für Windows</text>
+    <text x="0" y="152" class="sub">Mini-Player · Infobereich · Automatische Updates</text>
+  </g>
+  <g transform="translate(70 380)"><rect class="eq" x="0" y="-60" width="6" height="60" rx="3" style="animation-duration:0.70s;animation-delay:-0.00s"/><rect class="eq" x="11" y="-60" width="6" height="60" rx="3" style="animation-duration:1.10s;animation-delay:-0.10s"/><rect class="eq" x="22" y="-60" width="6" height="60" rx="3" style="animation-duration:1.50s;animation-delay:-0.20s"/><rect class="eq" x="33" y="-60" width="6" height="60" rx="3" style="animation-duration:0.80s;animation-delay:-0.30s"/><rect class="eq" x="44" y="-60" width="6" height="60" rx="3" style="animation-duration:1.20s;animation-delay:-0.40s"/><rect class="eq" x="55" y="-60" width="6" height="60" rx="3" style="animation-duration:1.60s;animation-delay:-0.50s"/><rect class="eq" x="66" y="-60" width="6" height="60" rx="3" style="animation-duration:0.90s;animation-delay:-0.60s"/><rect class="eq" x="77" y="-60" width="6" height="60" rx="3" style="animation-duration:1.30s;animation-delay:-0.70s"/><rect class="eq" x="88" y="-60" width="6" height="60" rx="3" style="animation-duration:1.70s;animation-delay:-0.80s"/><rect class="eq" x="99" y="-60" width="6" height="60" rx="3" style="animation-duration:1.00s;animation-delay:-0.05s"/><rect class="eq" x="110" y="-60" width="6" height="60" rx="3" style="animation-duration:1.40s;animation-delay:-0.15s"/><rect class="eq" x="121" y="-60" width="6" height="60" rx="3" style="animation-duration:0.70s;animation-delay:-0.25s"/><rect class="eq" x="132" y="-60" width="6" height="60" rx="3" style="animation-duration:1.10s;animation-delay:-0.35s"/><rect class="eq" x="143" y="-60" width="6" height="60" rx="3" style="animation-duration:1.50s;animation-delay:-0.45s"/><rect class="eq" x="154" y="-60" width="6" height="60" rx="3" style="animation-duration:0.80s;animation-delay:-0.55s"/><rect class="eq" x="165" y="-60" width="6" height="60" rx="3" style="animation-duration:1.20s;animation-delay:-0.65s"/><rect class="eq" x="176" y="-60" width="6" height="60" rx="3" style="animation-duration:1.60s;animation-delay:-0.75s"/><rect class="eq" x="187" y="-60" width="6" height="60" rx="3" style="animation-duration:0.90s;animation-delay:-0.00s"/><rect class="eq" x="198" y="-60" width="6" height="60" rx="3" style="animation-duration:1.30s;animation-delay:-0.10s"/><rect class="eq" x="209" y="-60" width="6" height="60" rx="3" style="animation-duration:1.70s;animation-delay:-0.20s"/><rect class="eq" x="220" y="-60" width="6" height="60" rx="3" style="animation-duration:1.00s;animation-delay:-0.30s"/><rect class="eq" x="231" y="-60" width="6" height="60" rx="3" style="animation-duration:1.40s;animation-delay:-0.40s"/><rect class="eq" x="242" y="-60" width="6" height="60" rx="3" style="animation-duration:0.70s;animation-delay:-0.50s"/><rect class="eq" x="253" y="-60" width="6" height="60" rx="3" style="animation-duration:1.10s;animation-delay:-0.60s"/><rect class="eq" x="264" y="-60" width="6" height="60" rx="3" style="animation-duration:1.50s;animation-delay:-0.70s"/><rect class="eq" x="275" y="-60" width="6" height="60" rx="3" style="animation-duration:0.80s;animation-delay:-0.80s"/><rect class="eq" x="286" y="-60" width="6" height="60" rx="3" style="animation-duration:1.20s;animation-delay:-0.05s"/><rect class="eq" x="297" y="-60" width="6" height="60" rx="3" style="animation-duration:1.60s;animation-delay:-0.15s"/><rect class="eq" x="308" y="-60" width="6" height="60" rx="3" style="animation-duration:0.90s;animation-delay:-0.25s"/><rect class="eq" x="319" y="-60" width="6" height="60" rx="3" style="animation-duration:1.30s;animation-delay:-0.35s"/><rect class="eq" x="330" y="-60" width="6" height="60" rx="3" style="animation-duration:1.70s;animation-delay:-0.45s"/><rect class="eq" x="341" y="-60" width="6" height="60" rx="3" style="animation-duration:1.00s;animation-delay:-0.55s"/><rect class="eq" x="352" y="-60" width="6" height="60" rx="3" style="animation-duration:1.40s;animation-delay:-0.65s"/><rect class="eq" x="363" y="-60" width="6" height="60" rx="3" style="animation-duration:0.70s;animation-delay:-0.75s"/><rect class="eq" x="374" y="-60" width="6" height="60" rx="3" style="animation-duration:1.10s;animation-delay:-0.00s"/><rect class="eq" x="385" y="-60" width="6" height="60" rx="3" style="animation-duration:1.50s;animation-delay:-0.10s"/><rect class="eq" x="396" y="-60" width="6" height="60" rx="3" style="animation-duration:0.80s;animation-delay:-0.20s"/><rect class="eq" x="407" y="-60" width="6" height="60" rx="3" style="animation-duration:1.20s;animation-delay:-0.30s"/><rect class="eq" x="418" y="-60" width="6" height="60" rx="3" style="animation-duration:1.60s;animation-delay:-0.40s"/><rect class="eq" x="429" y="-60" width="6" height="60" rx="3" style="animation-duration:0.90s;animation-delay:-0.50s"/></g>
+
+  <!-- Mini lecteur -->
+  <g transform="translate(660 70)"><g class="float">
+    <g filter="url(#shadow)">
+      <rect x="0" y="0" width="470" height="250" rx="18" fill="url(#card)" stroke="#ffffff" stroke-opacity=".08"/>
+    </g>
+    <g clip-path="url(#clipCard)">
+      <text x="24" y="34" class="small">Mini-Player</text>
+      <circle cx="436" cy="29" r="5" fill="#ff0033"/>
+      <g transform="translate(24 52)">
+      <g class="track t0">
+        <rect x="0" y="0" width="150" height="150" rx="14" fill="url(#c0)"/>
+        <circle cx="108" cy="44" r="34" fill="#fff" fill-opacity=".22"/>
+        <circle cx="38" cy="122" r="56" fill="#000" fill-opacity=".16"/>
+        <text x="172" y="52" class="title">Neon Harbor</text>
+        <text x="172" y="80" class="artist">Lumen Drift</text>
+      </g>
+      <g class="track t1">
+        <rect x="0" y="0" width="150" height="150" rx="14" fill="url(#c1)"/>
+        <circle cx="108" cy="44" r="34" fill="#fff" fill-opacity=".22"/>
+        <circle cx="38" cy="122" r="56" fill="#000" fill-opacity=".16"/>
+        <text x="172" y="52" class="title">Paper Satellites</text>
+        <text x="172" y="80" class="artist">The Quiet Orbit</text>
+      </g>
+      <g class="track t2">
+        <rect x="0" y="0" width="150" height="150" rx="14" fill="url(#c2)"/>
+        <circle cx="108" cy="44" r="34" fill="#fff" fill-opacity=".22"/>
+        <circle cx="38" cy="122" r="56" fill="#000" fill-opacity=".16"/>
+        <text x="172" y="52" class="title">Velvet Tides</text>
+        <text x="172" y="80" class="artist">Ocean Atlas</text>
+      </g></g>
+      <!-- contrôles -->
+      <g transform="translate(196 165)" fill="#fff">
+        <path d="M0 0v20h3V0zM5 10l14 10V0z" opacity=".8"/>
+        <circle cx="64" cy="10" r="20"/>
+        <rect x="57" y="2" width="5" height="16" rx="1" fill="#17151c"/><rect x="66" y="2" width="5" height="16" rx="1" fill="#17151c"/>
+        <path d="M110 0l14 10-14 10zM127 0v20h3V0z" opacity=".8"/>
+        <path d="M170 3c-3 0-6 2-7 5-1-3-4-5-7-5-4 0-7 3-7 7 0 6 14 13 14 13s14-7 14-13c0-4-3-7-7-7z" fill="#ff4e45" transform="translate(4 -2) scale(.95)"/>
+      </g>
+      <!-- progression -->
+      <rect x="24" y="222" width="422" height="4" rx="2" fill="#ffffff" fill-opacity=".14"/>
+      <rect x="24" y="222" width="422" height="4" rx="2" fill="#ff0033" class="prog"/>
+    </g>
+    <!-- barre compacte -->
+    <g transform="translate(70 276)"><g class="pip">
+      <rect x="0" y="0" width="330" height="54" rx="14" fill="#1d1a23" stroke="#ffffff" stroke-opacity=".08" filter="url(#shadow)"/>
+      <text x="18" y="24" class="small">Als Nächstes</text>
+      <text x="18" y="43" class="artist" style="font-size:15px;fill:#fff">Paper Satellites · The Quiet Orbit</text>
+      <g transform="translate(286 27)"><rect class="eq" x="0" y="-10" width="4" height="20" rx="2" style="animation-duration:0.60s"/><rect class="eq" x="7" y="-10" width="4" height="20" rx="2" style="animation-duration:0.75s"/><rect class="eq" x="14" y="-10" width="4" height="20" rx="2" style="animation-duration:0.90s"/><rect class="eq" x="21" y="-10" width="4" height="20" rx="2" style="animation-duration:1.05s"/></g>
+    </g></g>
+  </g></g>
+</svg>
