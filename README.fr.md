@@ -60,26 +60,26 @@
 ## Captures d'écran
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-formats.png" alt="Mini lecteur YouTube Music en plusieurs tailles : carte, barre compacte et barre de progression seule" width="100%">
-  <br><em>Le mini lecteur s'adapte à toutes les tailles, d'une grande carte à une fine barre.</em>
+  <img src="docs/assets/screens/fr/main-window.webp" alt="Fenêtre principale de YouTube Music Desktop avec sa barre de titre personnalisée" width="100%">
+  <br><em>La fenêtre principale : YouTube Music avec une barre de titre native (paramètres, mini lecteur, contrôles de fenêtre).</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-panels.png" alt="Panneaux du mini lecteur : accueil avec les mix, file d'attente et paroles" width="100%">
-  <br><em>Accueil, file d'attente et paroles, directement depuis le mini lecteur.</em>
+  <img src="docs/assets/screens/fr/mini-player.webp" alt="Mini lecteur YouTube Music en grande carte, en lecteur compact et en barre fine" width="100%">
+  <br><em>Le mini lecteur toujours au premier plan s'adapte à sa taille, de la grande carte à la barre fine.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-settings.png" alt="Réglages du mini lecteur et playlists" width="80%">
-  <br><em>Réglages du mini lecteur (minuteur de mise en veille, vitesse, position, taille) et playlists.</em>
+  <img src="docs/assets/screens/fr/mini-player-panels.webp" alt="Accueil du mini lecteur avec les mix et panneau des paroles" width="100%">
+  <br><em>L'accueil et les paroles, directement depuis le mini lecteur.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/settings.png" alt="Fenêtre des paramètres de YouTube Music Desktop" width="100%">
-  <br><em>Paramètres de l'application : démarrage, zone de notification, mini lecteur, zoom, mises à jour.</em>
+  <img src="docs/assets/screens/fr/settings.webp" alt="Fenêtre des paramètres de YouTube Music Desktop" width="100%">
+  <br><em>Les paramètres : langue, démarrage, zone de notification, mini lecteur, zoom et mises à jour.</em>
 </p>
 
-<sub>Captures d'écran réalisées avec des titres, artistes et pochettes fictifs.</sub>
+<sub>Captures réalisées avec des titres, artistes et pochettes fictifs. L'app suit la langue de votre compte YouTube Music.</sub>
 
 ## Installation
 

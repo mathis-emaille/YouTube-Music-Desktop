@@ -60,26 +60,26 @@
 ## Capturas de pantalla
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-formats.png" alt="Mini reproductor de YouTube Music en varios tamaños: tarjeta, barra compacta y solo barra de progreso" width="100%">
-  <br><em>El mini reproductor se adapta a cualquier tamaño, desde una tarjeta grande hasta una barra fina.</em>
+  <img src="docs/assets/screens/es/main-window.webp" alt="Ventana principal de YouTube Music Desktop con barra de título personalizada" width="100%">
+  <br><em>La ventana principal: YouTube Music con una barra de título nativa (configuración, minirreproductor, controles de ventana).</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-panels.png" alt="Paneles del mini reproductor: inicio con mixes, cola y letras" width="100%">
-  <br><em>Inicio, cola y letras, directamente desde el mini reproductor.</em>
+  <img src="docs/assets/screens/es/mini-player.webp" alt="Minirreproductor de YouTube Music como tarjeta grande, reproductor compacto y barra fina" width="100%">
+  <br><em>El minirreproductor siempre visible se adapta a su tamaño, de una tarjeta grande a una barra fina.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-settings.png" alt="Ajustes del mini reproductor y playlists" width="80%">
-  <br><em>Ajustes del mini reproductor (temporizador de apagado, velocidad, posición, tamaño) y playlists.</em>
+  <img src="docs/assets/screens/es/mini-player-panels.webp" alt="Página principal del minirreproductor con mixes y panel de letras" width="100%">
+  <br><em>La página principal y las letras, directamente desde el minirreproductor.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/settings.png" alt="Ventana de configuración de YouTube Music Desktop" width="100%">
-  <br><em>Configuración de la aplicación: inicio, bandeja, mini reproductor, zoom, actualizaciones.</em>
+  <img src="docs/assets/screens/es/settings.webp" alt="Ventana de configuración de YouTube Music Desktop" width="100%">
+  <br><em>Configuración: idioma, inicio, bandeja, minirreproductor, zoom y actualizaciones.</em>
 </p>
 
-<sub>Capturas hechas con títulos, artistas y portadas ficticios.</sub>
+<sub>Capturas hechas con títulos, artistas y portadas ficticios. La app sigue el idioma de tu cuenta de YouTube Music.</sub>
 
 ## Instalación
 

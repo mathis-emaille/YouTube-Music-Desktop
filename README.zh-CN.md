@@ -60,26 +60,26 @@
 ## 截图
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-formats.png" alt="YouTube Music 迷你播放器的多种尺寸：卡片、紧凑条和仅进度条" width="100%">
-  <br><em>迷你播放器可适应任意尺寸，从大卡片到细长条。</em>
+  <img src="docs/assets/screens/zh-CN/main-window.webp" alt="YouTube Music Desktop 主窗口及自定义标题栏" width="100%">
+  <br><em>主窗口：带原生标题栏的 YouTube Music（设置、迷你播放器、窗口控制）。</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-panels.png" alt="迷你播放器面板：首页合辑、播放队列和歌词" width="100%">
-  <br><em>首页、播放队列和歌词，在迷你播放器中直接查看。</em>
+  <img src="docs/assets/screens/zh-CN/mini-player.webp" alt="YouTube Music 迷你播放器：大卡片、紧凑播放器和细条" width="100%">
+  <br><em>置顶迷你播放器会随尺寸自动调整，从大卡片到细条。</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-settings.png" alt="迷你播放器设置和播放列表" width="80%">
-  <br><em>迷你播放器设置（睡眠定时器、速度、位置、大小）和播放列表。</em>
+  <img src="docs/assets/screens/zh-CN/mini-player-panels.webp" alt="迷你播放器首页（合辑）与歌词面板" width="100%">
+  <br><em>首页和歌词，直接在迷你播放器中查看。</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/settings.png" alt="YouTube Music Desktop 设置窗口" width="100%">
-  <br><em>应用设置：开机启动、托盘、迷你播放器、缩放、更新。</em>
+  <img src="docs/assets/screens/zh-CN/settings.webp" alt="YouTube Music Desktop 设置窗口" width="100%">
+  <br><em>设置：语言、开机启动、系统托盘、迷你播放器、缩放和更新。</em>
 </p>
 
-<sub>截图中的歌曲名、艺人和封面均为虚构。</sub>
+<sub>截图使用虚构的歌曲、艺人和封面。应用会跟随你的 YouTube Music 账号语言。</sub>
 
 ## 安装
 

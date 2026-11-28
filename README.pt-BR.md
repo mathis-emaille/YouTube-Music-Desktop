@@ -60,26 +60,26 @@
 ## Capturas de tela
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-formats.png" alt="Mini player do YouTube Music em vários tamanhos: card, barra compacta e só a barra de progresso" width="100%">
-  <br><em>O mini player se adapta a qualquer tamanho, de um card grande a uma barra fina.</em>
+  <img src="docs/assets/screens/pt-BR/main-window.webp" alt="Janela principal do YouTube Music Desktop com barra de título personalizada" width="100%">
+  <br><em>A janela principal: YouTube Music com uma barra de título nativa (configurações, miniplayer, controles da janela).</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-panels.png" alt="Painéis do mini player: página inicial com mixes, fila e letras" width="100%">
-  <br><em>Início, fila e letras, direto do mini player.</em>
+  <img src="docs/assets/screens/pt-BR/mini-player.webp" alt="Miniplayer do YouTube Music como cartão grande, player compacto e barra fina" width="100%">
+  <br><em>O miniplayer sempre visível se adapta ao tamanho, de um cartão grande a uma barra fina.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-settings.png" alt="Configurações do mini player e playlists" width="80%">
-  <br><em>Configurações do mini player (timer de desligamento, velocidade, posição, tamanho) e playlists.</em>
+  <img src="docs/assets/screens/pt-BR/mini-player-panels.webp" alt="Início do miniplayer com mixes e painel de letras" width="100%">
+  <br><em>O início e as letras, direto do miniplayer.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/settings.png" alt="Janela de configurações do YouTube Music Desktop" width="100%">
-  <br><em>Configurações do app: inicialização, bandeja, mini player, zoom, atualizações.</em>
+  <img src="docs/assets/screens/pt-BR/settings.webp" alt="Janela de configurações do YouTube Music Desktop" width="100%">
+  <br><em>Configurações: idioma, inicialização, bandeja, miniplayer, zoom e atualizações.</em>
 </p>
 
-<sub>Capturas feitas com títulos, artistas e capas fictícios.</sub>
+<sub>Capturas feitas com títulos, artistas e capas fictícios. O app segue o idioma da sua conta do YouTube Music.</sub>
 
 ## Instalação
 

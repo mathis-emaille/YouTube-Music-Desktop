@@ -60,26 +60,26 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-formats.png" alt="YouTube Music mini player in several sizes: card, compact bar and progress bar only" width="100%">
-  <br><em>The mini player adapts to any size, from a large card to a thin bar.</em>
+  <img src="docs/assets/screens/en/main-window.webp" alt="YouTube Music Desktop main window with custom title bar" width="100%">
+  <br><em>The main window: YouTube Music with a native title bar (settings, mini player, window controls).</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-panels.png" alt="Mini player panels: home page with mixes, queue and lyrics" width="100%">
-  <br><em>Home, queue and lyrics, right from the mini player.</em>
+  <img src="docs/assets/screens/en/mini-player.webp" alt="YouTube Music mini player as a large card, a compact player and a thin bar" width="100%">
+  <br><em>The always-on-top mini player adapts to its size, from a large card to a thin bar.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-settings.png" alt="Mini player settings and playlists" width="80%">
-  <br><em>Mini player settings (sleep timer, speed, position, size) and playlists.</em>
+  <img src="docs/assets/screens/en/mini-player-panels.webp" alt="Mini player home page with mixes and lyrics panel" width="100%">
+  <br><em>Home page and lyrics, right from the mini player.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/settings.png" alt="YouTube Music Desktop settings window" width="100%">
-  <br><em>App settings: startup, tray, mini player, zoom, updates.</em>
+  <img src="docs/assets/screens/en/settings.webp" alt="YouTube Music Desktop settings window" width="100%">
+  <br><em>Settings: language, startup, tray, mini player, zoom and updates.</em>
 </p>
 
-<sub>Screenshots made with fictional titles, artists and covers.</sub>
+<sub>Screenshots made with fictional titles, artists and covers. The app follows the language of your YouTube Music account.</sub>
 
 ## Installation
 

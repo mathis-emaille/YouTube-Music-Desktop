@@ -60,26 +60,26 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-formats.png" alt="YouTube Music Miniplayer in mehreren Größen: Karte, kompakte Leiste und nur Fortschrittsbalken" width="100%">
-  <br><em>Der Miniplayer passt sich jeder Größe an, von einer großen Karte bis zu einer schmalen Leiste.</em>
+  <img src="docs/assets/screens/de/main-window.webp" alt="Hauptfenster von YouTube Music Desktop mit eigener Titelleiste" width="100%">
+  <br><em>Das Hauptfenster: YouTube Music mit nativer Titelleiste (Einstellungen, Mini-Player, Fenstersteuerung).</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-panels.png" alt="Bereiche des Miniplayers: Startseite mit Mixes, Warteschlange und Songtexte" width="100%">
-  <br><em>Startseite, Warteschlange und Songtexte, direkt im Miniplayer.</em>
+  <img src="docs/assets/screens/de/mini-player.webp" alt="YouTube Music Mini-Player als große Karte, kompakter Player und schmale Leiste" width="100%">
+  <br><em>Der Mini-Player im Vordergrund passt sich seiner Größe an, von der großen Karte bis zur schmalen Leiste.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/mini-player-settings.png" alt="Miniplayer-Einstellungen und Playlists" width="80%">
-  <br><em>Miniplayer-Einstellungen (Sleep-Timer, Geschwindigkeit, Position, Größe) und Playlists.</em>
+  <img src="docs/assets/screens/de/mini-player-panels.webp" alt="Startseite des Mini-Players mit Mixes und Songtext-Ansicht" width="100%">
+  <br><em>Startseite und Songtexte, direkt im Mini-Player.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screens/settings.png" alt="Einstellungsfenster von YouTube Music Desktop" width="100%">
-  <br><em>App-Einstellungen: Autostart, Infobereich, Miniplayer, Zoom, Updates.</em>
+  <img src="docs/assets/screens/de/settings.webp" alt="Einstellungsfenster von YouTube Music Desktop" width="100%">
+  <br><em>Einstellungen: Sprache, Autostart, Infobereich, Mini-Player, Zoom und Updates.</em>
 </p>
 
-<sub>Screenshots mit fiktiven Titeln, Künstlern und Covern erstellt.</sub>
+<sub>Screenshots mit erfundenen Titeln, Künstlern und Covern. Die App folgt der Sprache deines YouTube-Music-Kontos.</sub>
 
 ## Installation
 
