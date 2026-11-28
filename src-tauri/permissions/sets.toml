@@ -1,0 +1,43 @@
+[[set]]
+identifier = "window-controls"
+description = "Custom title bar: minimize, maximize, close and drag."
+permissions = [
+  "allow-win-minimize",
+  "allow-win-toggle-maximize",
+  "allow-win-close",
+  "allow-win-start-drag",
+]
+
+[[set]]
+identifier = "ytm-bridge"
+description = "Lets the YouTube Music page publish playback state and toggle the mini player."
+permissions = [
+  "allow-player-state",
+  "allow-pip-toggle",
+  "allow-get-settings",
+  "allow-set-settings",
+  "allow-open-url",
+  "allow-open-config-dir",
+  "allow-reload-main",
+  "allow-clear-data",
+  "allow-app-quit",
+  "allow-check-update",
+  "allow-install-update",
+]
+
+[[set]]
+identifier = "pip-bridge"
+description = "Lets the local mini player send playback actions and focus the main window."
+permissions = [
+  "allow-player-command",
+  "allow-pip-ready",
+  "allow-pip-toggle",
+  "allow-focus-main",
+  "allow-pip-set-on-top",
+  "allow-pip-snap",
+  "allow-pip-set-size",
+  "allow-get-settings",
+  "allow-set-settings",
+  "allow-open-url",
+  "allow-open-main-settings",
+]

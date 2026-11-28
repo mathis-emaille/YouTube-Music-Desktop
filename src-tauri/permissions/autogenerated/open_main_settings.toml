@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-main-settings"
+description = "Enables the open_main_settings command without any pre-configured scope."
+commands.allow = ["open_main_settings"]
+
+[[permission]]
+identifier = "deny-open-main-settings"
+description = "Denies the open_main_settings command without any pre-configured scope."
+commands.deny = ["open_main_settings"]

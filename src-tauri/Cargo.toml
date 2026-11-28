@@ -1,17 +1,17 @@
 [package]
-name = "clear-music"
-version = "3.0.0"
+name = "youtube-music"
+version = "3.1.0"
 description = "A lightweight YouTube Music desktop shell built with Tauri"
 authors = ["Mathis Emaille"]
 edition = "2021"
 rust-version = "1.77.2"
 
 [lib]
-name = "clear_music_lib"
+name = "youtube_music_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [[bin]]
-name = "clear-music"
+name = "youtube-music"
 path = "src/main.rs"
 
 [build-dependencies]
@@ -20,4 +20,9 @@ tauri-build = { version = "2.5.6", features = [] }
 [dependencies]
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
-tauri = { version = "2.10.3", features = [] }
+tauri = { version = "2.10.3", features = ["tray-icon"] }
+
+[target.'cfg(any(windows, target_os = "linux", target_os = "macos"))'.dependencies]
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-updater = "2"

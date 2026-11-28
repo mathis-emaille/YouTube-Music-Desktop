@@ -1,3 +1,29 @@
 fn main() {
-    tauri_build::build()
+    tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
+        tauri_build::AppManifest::new().commands(&[
+            "win_minimize",
+            "win_toggle_maximize",
+            "win_close",
+            "win_start_drag",
+            "pip_toggle",
+            "focus_main",
+            "player_state",
+            "player_command",
+            "pip_ready",
+            "pip_set_on_top",
+            "pip_snap",
+            "pip_set_size",
+            "get_settings",
+            "set_settings",
+            "open_url",
+            "open_config_dir",
+            "reload_main",
+            "clear_data",
+            "app_quit",
+            "open_main_settings",
+            "check_update",
+            "install_update",
+        ]),
+    ))
+    .expect("failed to run tauri-build");
 }

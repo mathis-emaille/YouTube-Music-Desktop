@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pip-set-on-top"
+description = "Enables the pip_set_on_top command without any pre-configured scope."
+commands.allow = ["pip_set_on_top"]
+
+[[permission]]
+identifier = "deny-pip-set-on-top"
+description = "Denies the pip_set_on_top command without any pre-configured scope."
+commands.deny = ["pip_set_on_top"]

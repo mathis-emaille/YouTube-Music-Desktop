@@ -1,34 +1,25 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Clear Music",
-  "version": "3.0.0",
-  "identifier": "com.matema.clearmusic",
+  "productName": "YouTube Music",
+  "mainBinaryName": "YouTube Music",
+  "version": "3.1.0",
+  "identifier": "com.matema.youtubemusic",
   "build": {
-    "devUrl": "https://music.youtube.com",
-    "frontendDist": "https://music.youtube.com"
+    "frontendDist": "../ui"
   },
   "app": {
     "withGlobalTauri": false,
-    "windows": [
-      {
-        "label": "main",
-        "title": "Clear Music",
-        "url": "https://music.youtube.com",
-        "width": 1100,
-        "height": 760,
-        "minWidth": 960,
-        "minHeight": 640,
-        "resizable": true,
-        "maximized": false,
-        "dragDropEnabled": false,
-        "backgroundColor": "#090909"
-      }
-    ]
+    "windows": [],
+    "security": {
+      "csp": null
+    }
   },
   "bundle": {
     "active": true,
-    "targets": "all",
-    "createUpdaterArtifacts": false,
+    "targets": [
+      "nsis"
+    ],
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/icon.ico",
       "icons/icon.png"
@@ -37,6 +28,28 @@
       "webviewInstallMode": {
         "type": "downloadBootstrapper",
         "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "French",
+          "English"
+        ],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico"
+      }
+    },
+    "publisher": "Mathis Emaille",
+    "shortDescription": "YouTube Music pour Windows"
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgxNkQ3NTM0NTFDOEJEMwpSV1RUaXh4RlU5Y1dDR1BzeE1VSWZDZlpUWUY1MVJTeVo2VUYzVFlSNVEzK0N4TlZaRDI3MnRQSgo=",
+      "endpoints": [
+        "https://github.com/mathis-emaille/YouTube-Music-Desktop/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
       }
     }
   }
