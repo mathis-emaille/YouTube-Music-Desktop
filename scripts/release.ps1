@@ -17,5 +17,7 @@ $ErrorActionPreference = "Stop"
 git add $conf $cargo Cargo.lock
 git commit -s -m "Chore: Release v$Version"
 git tag -a "v$Version" -m "v$Version"
+$ErrorActionPreference = "Continue"
 git push origin main "v$Version" 2>&1 | Write-Host
+if ($LASTEXITCODE) { throw "git push a échoué." }
 Write-Host "v$Version poussée : approuvez le déploiement dans l'onglet Actions."
