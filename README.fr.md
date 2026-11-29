@@ -131,13 +131,15 @@ Non. C'est un projet open source indépendant qui affiche le site officiel de Yo
 
 ### Faut-il un abonnement YouTube Music Premium ?
 
-Non. Vous vous connectez avec votre compte Google comme sur le site. Les fonctionnalités Premium (sans publicité, lecture
-en arrière-plan sur mobile, téléchargements) dépendent de votre propre abonnement.
+Seulement un petit signal d'utilisation : une fois par jour, l'app envoie sa version, sa langue et un
+identifiant aléatoire, pour compter combien de personnes l'utilisent. Rien sur votre musique ni votre compte. Vous pouvez désactiver cet envoi
+dans *Paramètres > Avancé*. Votre session reste sur votre PC, dans le profil WebView2 de l'application.
 
 ### Mes données sont-elles collectées ?
 
-Non. L'application n'a ni statistiques ni télémétrie. Votre session reste sur votre PC, dans le profil WebView2 de
-l'application. La seule requête réseau qui lui est propre est la vérification des mises à jour sur GitHub.
+Seulement un petit signal d'utilisation : une fois par jour, l'app envoie sa version, sa langue et un
+identifiant aléatoire, pour compter combien de personnes l'utilisent. Rien sur votre musique ni votre compte. Vous pouvez désactiver cet envoi
+dans *Paramètres > Avancé*. Votre session reste sur votre PC, dans le profil WebView2 de l'application.
 
 ### Pourquoi ne pas simplement utiliser le navigateur ou la PWA ?
 

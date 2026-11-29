@@ -1,4 +1,5 @@
 mod settings;
+mod telemetry;
 mod updater;
 
 use serde::{Deserialize, Serialize};
@@ -396,6 +397,7 @@ pub fn run() {
             settings::build_tray(app)?;
             app.manage(updater::PendingUpdate::default());
             updater::spawn_auto_check(app.handle());
+            telemetry::spawn(app.handle());
 
             let main = WebviewWindowBuilder::new(
                 app,

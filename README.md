@@ -131,13 +131,15 @@ No. It is an independent open source project that displays the official YouTube 
 
 ### Do I need a YouTube Music Premium subscription?
 
-No. You sign in with your Google account as on the website. Premium features (no ads, background
-play on mobile, downloads) depend on your own subscription.
+Only a small usage ping: once a day the app sends its version, its language and a random id, to count how
+many people use it. Nothing about your music or your account. You can turn this off in *Settings > Advanced*. Your session stays on your PC, in the
+WebView2 profile of the app.
 
 ### Is my data collected?
 
-No. The app has no analytics or telemetry. Your session stays on your PC, in the WebView2 profile of
-the app. The only network request of its own is the update check on GitHub.
+Only a small usage ping: once a day the app sends its version, its language and a random id, to count how
+many people use it. Nothing about your music or your account. You can turn this off in *Settings > Advanced*. Your session stays on your PC, in the
+WebView2 profile of the app.
 
 ### Why not just use the browser or the PWA?
 

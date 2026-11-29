@@ -32,6 +32,10 @@ pub struct Settings {
     pub auto_update: bool,
     /// UI language: "auto" (follow YouTube Music) or a code from `LANGS`.
     pub language: String,
+    /// Send the anonymous daily usage ping (see telemetry.rs).
+    pub telemetry: bool,
+    /// Random id generated at first launch, only used to count unique installs.
+    pub install_id: String,
 }
 
 impl Default for Settings {
@@ -44,6 +48,8 @@ impl Default for Settings {
             zoom: 1.0,
             auto_update: true,
             language: "auto".into(),
+            telemetry: true,
+            install_id: String::new(),
         }
     }
 }
@@ -121,10 +127,15 @@ fn settings_path<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
 }
 
 pub fn load<R: Runtime>(app: &AppHandle<R>) -> Settings {
-    settings_path(app)
+    let mut s: Settings = settings_path(app)
         .and_then(|p| fs::read_to_string(p).ok())
         .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
+        .unwrap_or_default();
+    if s.install_id.is_empty() {
+        s.install_id = crate::telemetry::new_install_id();
+        save(app, &s);
+    }
+    s
 }
 
 fn save<R: Runtime>(app: &AppHandle<R>, settings: &Settings) {
@@ -224,7 +235,7 @@ pub fn set_settings<R: Runtime>(app: AppHandle<R>, patch: Value) -> Value {
     let mut merged = serde_json::to_value(current(&app)).unwrap_or(Value::Null);
     if let (Some(obj), Some(p)) = (merged.as_object_mut(), patch.as_object()) {
         for (k, v) in p {
-            if obj.contains_key(k) {
+            if obj.contains_key(k) && k != "installId" {
                 obj.insert(k.clone(), v.clone());
             }
         }

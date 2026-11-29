@@ -995,6 +995,8 @@
           group(t("y.page"),
             actionRow(t("y.reload"), t("y.reloadDesc"), t("y.reloadBtn"), () => { closeSettings(); invoke("reload_main"); }),
             actionRow(t("y.configDir"), about.configDir || "", t("c.open"), () => invoke("open_config_dir"))),
+          group(t("y.privacy"),
+            toggleRow(t("y.telemetry"), t("y.telemetryDesc"), "telemetry")),
           group(t("y.data"),
             actionRow(t("y.reset"), t("y.resetDesc"), t("y.resetBtn"), () => {
               if (confirm(t("y.resetConfirm"))) { closeSettings(); invoke("clear_data"); }

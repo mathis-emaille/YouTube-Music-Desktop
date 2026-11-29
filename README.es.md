@@ -131,13 +131,15 @@ No. Es un proyecto independiente de código abierto que muestra el sitio web ofi
 
 ### ¿Necesito una suscripción a YouTube Music Premium?
 
-No. Inicias sesión con tu cuenta de Google como en el sitio web. Las funciones Premium (sin anuncios, reproducción
-en segundo plano en el móvil, descargas) dependen de tu propia suscripción.
+Solo una pequeña señal de uso: una vez al día, la aplicación envía su versión, su idioma y un identificador
+aleatorio, para contar cuántas personas la usan. Nada sobre tu música ni tu cuenta. Puedes desactivarlo en *Configuración > Avanzado*. Tu sesión se
+queda en tu PC, en el perfil WebView2 de la aplicación.
 
 ### ¿Se recopilan mis datos?
 
-No. La aplicación no tiene analíticas ni telemetría. Tu sesión se queda en tu PC, en el perfil WebView2 de
-la aplicación. La única petición de red propia es la comprobación de actualizaciones en GitHub.
+Solo una pequeña señal de uso: una vez al día, la aplicación envía su versión, su idioma y un identificador
+aleatorio, para contar cuántas personas la usan. Nada sobre tu música ni tu cuenta. Puedes desactivarlo en *Configuración > Avanzado*. Tu sesión se
+queda en tu PC, en el perfil WebView2 de la aplicación.
 
 ### ¿Por qué no usar simplemente el navegador o la PWA?
 
