@@ -20,6 +20,8 @@
 
   // ---------------------------------------------------------------- icons
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const REPO_URL = "https://github.com/mathis-emaille/YouTube-Music-Desktop";
+  const SUPPORT_URL = "https://paypal.me/MathisEma";
   const ICONS = {
     pip: "M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z",
     min: "M5 11.25h14v1.5H5z",
@@ -34,6 +36,8 @@
     keyboard: "M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z",
     ytm: "M12 5.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 1 0 0-13zm0 1.3a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 1 1 0-10.4zM10 9v6l5-3z",
     note: "M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z",
+    star: "M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",
+    heart: "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
     ext: "M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
   };
   const icon = (name) => {
@@ -749,6 +753,13 @@
       background: #161618; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; overflow: hidden;
       box-shadow: 0 30px 80px rgba(0,0,0,.6); transform: translateY(10px) scale(.985); transition: transform .22s cubic-bezier(.2,.8,.2,1); }
     #cm-settings.open .cms-dialog { transform: none; }
+    #cm-settings .cms-cta { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid rgba(255,255,255,.06); }
+    #cm-settings .cms-cta button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 18px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.08); color: #fff; }
+    #cm-settings .cms-cta button:hover { background: rgba(255,255,255,.16); }
+    #cm-settings .cms-cta svg { width: 16px; height: 16px; fill: currentColor; }
+    #cm-settings .cms-cta-star svg { fill: #f5c518; }
+    #cm-settings .cms-cta-support { background: #ff4e45 !important; }
+    #cm-settings .cms-cta-support:hover { background: #ff6a62 !important; }
     #cm-settings .cms-side { background: #111113; padding: 18px 10px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid rgba(255,255,255,.06); }
     #cm-settings .cms-brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; }
     #cm-settings .cms-logo { width: 34px; height: 34px; border-radius: 50%; padding: 0; color: #fff; background: #ff0000; flex: none; }
@@ -1009,6 +1020,8 @@
           group(t("y.links"),
             linkRow(t("y.source"), t("y.sourceDesc"), about.repo || "https://github.com"),
             linkRow(t("y.issue"), t("y.issueDesc"), (about.repo || "https://github.com") + "/issues"),
+            linkRow(t("y.star"), t("y.starTip"), about.repo || "https://github.com"),
+            linkRow(t("y.support"), t("y.supportTip"), SUPPORT_URL),
             linkRow("YouTube Music", t("y.openBrowser"), "https://music.youtube.com")),
           el("div", { class: "cms-foot" }, t("y.foot")),
         ];
@@ -1018,6 +1031,9 @@
 
   function renderSettings() {
     if (!settingsRoot || !settingsSnap) return;
+    const star = settingsRoot.querySelector(".cms-cta-star"), sup = settingsRoot.querySelector(".cms-cta-support");
+    star.lastChild.textContent = t("y.star"); star.title = t("y.starTip");
+    sup.lastChild.textContent = t("y.support"); sup.title = t("y.supportTip");
     const body = settingsRoot.querySelector(".cms-body");
     const keep = body.scrollTop;
     for (const b of settingsRoot.querySelectorAll(".cms-nav")) b.classList.toggle("on", b.dataset.id === settingsSection);
@@ -1039,7 +1055,10 @@
           SECTIONS.map(([id, label, ic]) => el("button", { class: "cms-nav", "data-id": id, onclick: () => { settingsSection = id; settingsRoot.querySelector(".cms-body").scrollTop = 0; renderSettings(); } }, ico(ic), el("span", {}, t(label))))),
         el("section", { class: "cms-main" },
           el("div", { class: "cms-head" }, el("h2", {}, ""), el("button", { class: "cms-x", title: t("y.closeEsc"), onclick: () => closeSettings() }, ico("close"))),
-          el("div", { class: "cms-body" }))));
+          el("div", { class: "cms-body" }),
+          el("div", { class: "cms-cta" },
+            el("button", { class: "cms-cta-star", onclick: () => invoke("open_url", { url: (settingsSnap && settingsSnap.about && settingsSnap.about.repo) || REPO_URL }) }, ico("star"), el("span", {})),
+            el("button", { class: "cms-cta-support", onclick: () => invoke("open_url", { url: SUPPORT_URL }) }, ico("heart"), el("span", {}))))));
     document.body.appendChild(settingsRoot);
   }
 
