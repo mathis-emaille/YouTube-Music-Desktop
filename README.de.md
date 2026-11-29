@@ -118,9 +118,8 @@ Voraussetzungen (Windows): [Rust](https://rustup.rs) (MSVC-Toolchain) und die Ta
 (`cargo install tauri-cli --version "^2"`).
 
 ```powershell
-cd src-tauri
-cargo tauri dev      # development
-cargo tauri build    # NSIS installer in target/release/bundle/nsis
+npm run dev      # cargo tauri dev
+npm run build    # cargo tauri build: NSIS installer in target/release/bundle/nsis
 ```
 
 ## FAQ

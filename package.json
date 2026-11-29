@@ -1,0 +1,11 @@
+{
+  "name": "youtube-music-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/tauri.mjs tauri dev",
+    "build": "node scripts/tauri.mjs tauri build",
+    "check": "node scripts/tauri.mjs check --manifest-path src-tauri/Cargo.toml",
+    "release": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release.ps1"
+  }
+}
