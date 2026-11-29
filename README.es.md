@@ -123,17 +123,6 @@ cargo tauri dev      # development
 cargo tauri build    # NSIS installer in target/release/bundle/nsis
 ```
 
-### Publicar una versión
-
-```powershell
-pwsh scripts/release.ps1 4.0.1
-```
-
-El script sube la versión, hace commit, crea la etiqueta `v4.0.1` y hace push. Después, el workflow de GitHub
-compila, firma y publica la versión con `latest.json` (usado por el actualizador automático), tras la aprobación
-manual en el entorno `release`. Secretos necesarios en este entorno:
-`TAURI_SIGNING_PRIVATE_KEY` y `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
-
 ## Preguntas frecuentes
 
 ### ¿Es una aplicación oficial de YouTube Music?

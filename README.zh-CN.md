@@ -123,16 +123,6 @@ cargo tauri dev      # development
 cargo tauri build    # NSIS installer in target/release/bundle/nsis
 ```
 
-### 发布新版本
-
-```powershell
-pwsh scripts/release.ps1 4.0.1
-```
-
-该脚本会更新版本号、提交、创建 `v4.0.1` 标签并推送。随后 GitHub 工作流会
-在 `release` 环境中经人工批准后，构建、签名并发布版本，同时生成 `latest.json`（供自动更新使用）。该环境需要以下密钥：
-`TAURI_SIGNING_PRIVATE_KEY` 和 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`。
-
 ## 常见问题
 
 ### 这是 YouTube Music 官方应用吗？
