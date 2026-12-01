@@ -1,6 +1,6 @@
 [package]
 name = "youtube-music"
-version = "4.1.0"
+version = "4.1.1"
 description = "A lightweight YouTube Music desktop shell built with Tauri"
 authors = ["Mathis Emaille"]
 edition = "2021"
