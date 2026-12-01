@@ -193,7 +193,7 @@
   const $ = (sel, root = document) => (root ? root.querySelector(sel) : null);
   const $$ = (sel, root = document) => (root ? [...root.querySelectorAll(sel)] : []);
   const player = () => $("#movie_player");
-  const video = () => $("video");
+  const video = () => $("#movie_player video") || $("video");
   const bar = () => $("ytmusic-player-bar");
   const text = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -266,6 +266,33 @@
     return new URLSearchParams(location.search).get("v") || "";
   };
 
+  // The <video> element is reused across tracks (shared MediaSource), so its
+  // currentTime/duration can accumulate over the queue. The player API reports
+  // values relative to the current track, matching what seekTo() expects.
+  const num = (x) => (typeof x === "number" && isFinite(x) ? x : NaN);
+  // YTM's own progress slider is the source of truth (seconds, per track).
+  const slider = () => $("#progress-bar", bar());
+  const sliderNum = (s, prop, attr) => {
+    if (!s) return NaN;
+    const a = num(s[prop]);
+    return isNaN(a) ? num(parseFloat(s.getAttribute(attr))) : a;
+  };
+  const trackDuration = (p, v) => {
+    const s = sliderNum(slider(), "max", "aria-valuemax");
+    if (s > 0) return s;
+    const d = num(p && p.getDuration && p.getDuration());
+    if (d > 0) return d;
+    return v && isFinite(v.duration) ? v.duration : 0;
+  };
+  const trackTime = (p, v) => {
+    const t = num(p && p.getCurrentTime && p.getCurrentTime());
+    const d = trackDuration(p, v);
+    if (!isNaN(t) && (!d || t <= d + 1)) return t;
+    const s = sliderNum(slider(), "value", "aria-valuenow");
+    if (!isNaN(s)) return s;
+    return v && isFinite(v.currentTime) ? v.currentTime : 0;
+  };
+
   const readState = () => {
     const v = video();
     const b = bar();
@@ -289,8 +316,8 @@
       art,
       paused: v ? v.paused : true,
       buffering: !!(v && !v.paused && v.readyState < 3),
-      time: v && isFinite(v.currentTime) ? v.currentTime : 0,
-      duration: v && isFinite(v.duration) ? v.duration : 0,
+      time: trackTime(p, v),
+      duration: trackDuration(p, v),
       volume: p && p.getVolume ? p.getVolume() : v ? Math.round(v.volume * 100) : 100,
       muted: p && p.isMuted ? p.isMuted() : v ? v.muted : false,
       liked: status === "LIKE",
@@ -651,10 +678,11 @@
         if (typeof arg === "number") {
           if (p && p.seekTo) p.seekTo(Math.max(0, arg), true);
           else if (v) v.currentTime = arg;
+          setTimeout(() => push(false), 50);
         }
         break;
       case "seekBy":
-        if (typeof arg === "number" && v) exec("seek", v.currentTime + arg);
+        if (typeof arg === "number" && v) exec("seek", trackTime(p, v) + arg);
         break;
       case "volume":
         if (typeof arg === "number" && p && p.setVolume) {

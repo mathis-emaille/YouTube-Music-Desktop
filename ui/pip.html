@@ -528,6 +528,8 @@
   let state = {};
   let playlists = [];
   let seeking = false, volDragging = false, lastArt = null, lastTitle = null, lastVideo = null;
+  let seekTarget = null, seekTimer = 0;
+  const releaseSeek = () => { seeking = false; seekTarget = null; clearTimeout(seekTimer); };
 
   const onState = (s) => {
     if (s.playlists) { playlists = s.playlists; if (activeTab === "playlists") renderPlaylists(); }
@@ -567,6 +569,7 @@
     $("repeat").title = t({ NONE: "p.repeatNone", ALL: "p.repeatAll", ONE: "p.repeatOne" }[s.repeat] || "p.repeatTip");
     $("repeat-path").setAttribute("d", s.repeat === "ONE" ? P.repeatOne : P.repeat);
 
+    if (seeking && seekTarget !== null && Math.abs(s.time - seekTarget) < 1.5) releaseSeek();
     if (!seeking) {
       $("seek").value = s.duration ? Math.round((s.time / s.duration) * 1000) : 0;
       setFill($("seek"));
@@ -631,9 +634,14 @@
     seeking = true; setFill(seek);
     $("cur").textContent = fmt((seek.value / 1000) * (state.duration || 0));
   });
+  // Hold the knob at the drop position until the player reports it (or 3 s pass),
+  // so stale state pushed right after the seek doesn't snap it back.
   seek.addEventListener("change", () => {
-    if (state.duration) send("seek", (seek.value / 1000) * state.duration);
-    setTimeout(() => (seeking = false), 400);
+    if (!state.duration) { releaseSeek(); return; }
+    seekTarget = (seek.value / 1000) * state.duration;
+    send("seek", seekTarget);
+    clearTimeout(seekTimer);
+    seekTimer = setTimeout(releaseSeek, 3000);
   });
   seek.addEventListener("mousemove", (e) => {
     const r = seek.getBoundingClientRect();
